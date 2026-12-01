@@ -1,119 +1,63 @@
 # Handoff: interactive interview intro slide
 
-This document hands the `/intro` slide over to a new Claude Code session. Read it fully before changing anything.
+Notes for whoever continues work on the `/intro` slide. This file is excluded from the Jekyll build in `_config.yml`.
 
-## To start
+## To run it
 
 ```bash
-git fetch origin && git checkout intro-slide
 cd intro && python3 -m http.server 8000   # open http://localhost:8000
 ```
 
-Suggested first prompt in Claude Code:
-
-> Read intro/HANDOFF.md, then do the redesign described under "Requested changes". Show me a screenshot at 1440x900 and 1280x720 before committing.
-
 ## What this is
 
-A one-screen interactive page Artur shares during job interviews to introduce himself. His face is in the centre and his work is arranged around it. Clicking an item opens a detail view with a visual and a short explanation, so he can talk through it.
+A one-screen interactive page Artur shares during job interviews to introduce himself. His photo is in the centre, four themes sit around it, and each theme has a second level of smaller bubbles. Clicking a bubble opens a page to talk through. The current content is tuned for a Machine Learning Engineer interview, so industry experience, full-stack work and LLM projects are given as much room as research. The page never names the employer, because the site is public.
 
-Artur's requirements, in his words over the session:
+## Current design
 
-- One slide only. A second view appears only when he clicks an item.
-- His face in the middle, reacting to the mouse.
-- Simple, not much movement.
-- Each paper should show its conference poster (placeholders for now).
-- Each personal project should show a visual (screenshot), the tech stack, and a very short "how it works".
-- Easy to go through while talking.
+- **Centre:** photo that tilts toward the cursor, name and a one-line tagline under it.
+- **Four themes** on an inner circle, each with its own colour: Education (rose), Research (lemon), Industry (mint), Personal projects (sky).
+- **Second level**, outside each theme:
+  - Education, Industry and Personal projects have three or fewer items, so they are fanned on the 45° diagonal with a text label next to each bubble (degree and years, company, position and dates, project name).
+  - Research has 13 items packed as a honeycomb cluster. Names appear in a dark label under the bubble on hover.
+- **Education bubbles** carry small logo badges (EPFL, NTU, Max Planck, University of Freiburg).
+- **Background:** muted indigo. Artur rejected the original cobalt and a light three-sector version.
+- Below 900px wide or 600px high the page switches to a stacked list.
 
-## Current state (commit 6685e43 on `intro-slide`)
+## Pages
 
-- `intro/index.html`: the whole page. Plain HTML, CSS and JavaScript in one file, no build step, no framework.
-- `intro/img/`: 28 images, resized copies of files under `assets/` (photo, paper figures, app screenshots, icons). Thumbnails are `t-*.webp`.
-- The branch is pushed but not merged. The live site is unchanged. After a merge the page would be served at `https://artur.jesslen.ch/intro/`.
-- `intro/HANDOFF.md` is excluded from the Jekyll build in `_config.yml`.
+- **Theme pages:** `#education` (timeline), `#research` (four numbers, theme keywords, highlights, list of all papers), `#industry` (Midokura and Ouay side by side, theme keywords), `#personal` (three projects with keyword tags).
+- **Item pages:** `#midokura`, `#ouay`, `#tell`, `#finflux`, `#pathly`.
+- **Research papers:**
+  - First-author papers have their own page with tabs: `#sam4d`, `#dense-eval`, `#geometry-matters`, `#morpheus`, `#novum`.
+  - Published ones open on the real poster (Morpheus, NOVUM).
+  - Papers under review open on the manuscript PDF embedded in the page (SAM4D, Geometry Matters, dense correspondence evaluation).
+  - All other papers open their arXiv page in a new tab. The Scaling paper has no arXiv entry and opens the PDF on the site.
+- Keyboard on a page: Esc goes up one level, left and right arrows move between siblings.
 
-### How the page works
+## How the code is organised
 
-All content is data at the top of the `<script>`:
+Everything is in `intro/index.html`: plain HTML, CSS and JavaScript, no build step. Content is data at the top of the `<script>`:
 
-- `GROUPS`: the four categories, each with the angles and ring (inner or outer) of its items.
-- `ITEMS`: one object per item. Fields: `id`, `g` (group), `name`, `sub`, `thumb` or `glyph`, `title`, `authors`, `meta`, `sum`, `steps`, `tags`, `links`, plus one visual: `figs` (paper figures), `poster`, `facts`, `shots` (browser screenshots), `phones` (phone screenshots) or `mock`.
-- `PUBS`: the full publication list shown on the PhD page.
+- `GROUPS`: the four themes.
+- `ITEMS`: one object per page. `theme:true` marks a theme page, `s` is the theme an item belongs to, `s:'paper'` marks a research paper. A paper with `href` opens that link instead of a page. `posterImg` is a real poster, `paper` is a manuscript PDF.
+- `WORKS`: the research bubbles and the list on the Research page, as item ids or `{name, sub, thumb, href}` for papers without a page.
+- `MOONS`: the second-level bubbles per theme, with optional `label`, `note`, `years` and `logos`.
 
-Functions:
+Functions: `measure()` lays out the overview (fans, honeycomb via `cells()`, label placement), `focusPl()` handles hover, `stage()` and `pane()` build the visual of a page, `show()` renders a page, `route()` maps the URL hash.
 
-- `measure()` computes the centre, the photo radius and the two ellipses. Below 900px wide or 600px high it switches to a stacked list (`.stack` on `<html>`).
-- `place(t)` positions the items on the ellipses, with a slow ±2.2° drift.
-- `frame()` tilts the photo toward the cursor or the hovered item.
-- `stage(it)` builds the visual for a detail view, and `show(id)` renders the detail view.
-- `route()` maps the URL hash to a view: `#overview`, or an item id such as `#finflux`.
-- Keyboard in a detail view: Esc goes back, left and right arrows move within the group.
+Assets: `intro/img/` (photo, thumbnails `t-*`, logos `l-*`, figures, screenshots, posters) and `intro/papers/` (manuscripts).
 
-## Requested changes (not done yet)
+## Things to keep in mind
 
-Artur asked for these in his last message. None of them is implemented.
+- **Manuscripts are public.** `intro/papers/` holds three papers under review, including a CVPR review copy marked confidential. Artur chose to publish them. Remove them from the repository if that changes.
+- **Do not invent facts.** Content comes from Artur's CV for this role, `_includes/publications.md`, and what he said in the session.
+- **Constraints:** static page, one screen with no scrolling at 1280x720 and larger, `prefers-reduced-motion` respected.
 
-1. **Change the colours.** The cobalt blue background is painful to look at. He wants something easier on the eyes.
-2. **Drop the sun-and-planets look.** He wants clear demarcation between the parts, so the categories are obvious at a glance.
-3. **Rebalance the profile.** Research takes too much space, so he reads as a pure researcher. The slide should show a balanced profile across industry, academia and personal projects. Research must be much more condensed.
+## Open points
 
-### Proposed design (planned, not built or shown to Artur)
-
-Treat this as a starting point and confirm it with him.
-
-- **Three sectors around the face**, each a flat colour field with white gaps between them: Industry on the left, Personal projects on the right, Academia below. The dividers form a Y that meets behind the photo. This replaces the ellipses and the drift.
-- **Seven cards in total instead of sixteen planets:**
-  - Industry: Midokura (Sony Group), Ouay.
-  - Academia: Research (PhD, University of Freiburg), Education (EPFL BSc and MSc Robotics).
-  - Personal projects: Tell, FinFlux, Pathly Maps.
-- **Research becomes one card.** Its detail page holds everything: four key numbers, three research themes, and a dense clickable list of all papers and ongoing work. The existing paper detail pages stay, one level down, with a "Back to research" button.
-- **Soft light palette.** Suggested: peach field `#FFDCCB` with accent `#E8552D` for Industry, lavender `#DFD8FB` with `#5B45D6` for Academia, mint `#CFF0DE` with `#0E8F5B` for Personal projects, ink `#1D1B2E`, white cards. Use darker accent shades for small text on the fields.
-- **Name plate under the photo** (name, one-line tagline, languages), since the top-left corner now belongs to a sector. The tagline should read as a balanced profile, for example "Machine learning, 3D computer vision and product building. Based in Zürich."
-- **Detail pages** keep their structure but take the light palette: sector tint as background, dark text.
-- Keep the photo tilt. Remove the orbit drift and the connecting line.
-
-Layout risk: with a Y split, the side columns and the bottom row compete for space on short screens. Check 1280x720 and 1440x900. Compute the divider slope from the measured card positions, and hide the tag chips on cards when the window is short.
-
-## Content sources and facts
-
-Content came from Artur's CVs, his website repo and earlier conversations. Do not invent facts about him.
-
-- Publications, authors, venues and links: `_includes/publications.md`.
-- Reviewing, awards and workshops: `_includes/services.md`.
-- Personal projects: `personal-projects.md`, plus the private repos `Arturjssln/LanguageTeacher` (Tell) and `Arturjssln/MyFinanceApp` (FinFlux).
-
-### Things Artur should confirm
-
-- **Review count.** His CV says 70+ papers reviewed. The lists in `_includes/services.md` add up to about 52. The page says 70+.
-- **Geometry Matters status.** The site lists it as an arXiv 2026 preprint. The page says "Preprint 2026, under review".
-- **"How it works" steps** for NOVUM, the CVPR 2024 pose paper, OOD-CV-v2, CNS-Bench and SAM4D were written partly from general knowledge of the papers, not from his own wording.
-- **BSc field of study** is unknown. The page only says "BSc, EPFL".
-- **Midokura job title and dates** are unknown and not shown.
-- **Fact cards** for Midokura and Ouay are framings of CV lines (for example "<16 MB device memory", "2 years part-time").
-- **FinFlux numbers** (71–77% automatic categorisation on 2,637 transactions, 102/102 questions, 132/132 injection tests) come from `docs/ai/RESULTS.md` in the FinFlux repo. The agent was tested on a synthetic dataset, so he should present them with that caveat.
-- **Tell** has an evaluation harness, but most results are not measured yet. Do not add accuracy claims.
-
-### Assets that are missing
-
-- **Conference posters.** Every paper has a "Poster" tab with a placeholder. Artur will supply the files.
-- **Tell screenshots.** The Tell page shows a drawn mock-up with a sample German answer. Real screenshots could be captured by running the app.
-- **Head-turning sprite sheet.** An earlier personal-site prototype used a 100-frame sprite sheet of his face (`sheet.jpg`) for real gaze tracking. It is not in this repo. `assets/videos/banner_video.mp4` is a snow scene, not that clip. The page tilts a still photo instead.
-
-## Decisions already made
-
-- The Smart home and train display item was removed after Artur seemed unsure about it.
-- Hand-pose master's thesis is folded into the EPFL item.
-- The earlier drawn cartoon face was replaced by his photo.
-- He does not want paper titles in motivation letters. That rule is for letters only and does not apply to this slide.
-
-## Constraints
-
-- Keep it a static page with no build step, so GitHub Pages serves it as is.
-- It must fit one screen with no scrolling at 1280x720 and larger. Narrower or shorter windows fall back to the stacked list.
-- Respect `prefers-reduced-motion`.
-- Images referenced by the page must live under `intro/img/`.
-
-## Preview link
-
-A private preview of the current version also exists as a Claude artifact. It is a copy and will not follow changes made in this repo, so treat the branch as the source of truth.
+- The Midokura page lists "Data pipelines, containers and CI/CD", which is not in the CV used for this role.
+- The Research page only says "Workshop organisation". The site lists workshops at ICCV 2023, ECCV 2024 and ICCV 2025; the CV lists the first two. Check before naming venues on the page.
+- The SAM4D page still says a student runs the experiments, while Artur is listed as first author.
+- The CV says "ML Researcher" at Midokura; the slide says "AI/ML researcher" at his request.
+- FinFlux evaluation numbers were removed from the page. They came from a synthetic dataset.
+- Posters are still missing for SAM4D and Geometry Matters. The dense-correspondence poster is a temporary one.

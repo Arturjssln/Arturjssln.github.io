@@ -10,57 +10,64 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work, an interview self-introduction on a shared screen: one confident slide, detail on demand
-   IDEA a small solar system: Artur's photo is the sun, his work circles it on two slow orbits, one side per family
-   PICTURE the portrait tilting toward the cursor, planets made from real paper figures and app icons
-   COLOUR cobalt ground with a lit centre, warm orange sun ring, four soft accents (lemon research, rose papers, mint work, sky projects)
+   IDEA a small solar system with two levels: the photo is the sun, four themes sit on an inner circle, and each theme's items sit outside it, as a fan of three or a tight cluster of many
+   PICTURE the portrait tilting toward the cursor; four solid theme bubbles close to it, each with a honeycomb of smaller bubbles beyond it
+   COLOUR muted indigo night with a lit centre, soft orange sun ring, one accent per theme (rose education, lemon research, mint industry, sky projects)
    TYPE Outfit 600/700 for names and labels + Inter for reading
-   LAYOUT laptop: title top-left with the key, photo centre, research above, papers left, work right, projects below; detail: large visual left, text right, siblings strip below; phone: photo then lists */
-:root{color-scheme:light;--bg:#2536ff;--bg2:#1b27d4;--lit:#3d4dff;--ink:#0c0b2e;--mute:#c9cdff;--sun:#ff8a3d;--research:#ffe45c;--papers:#ff9ec9;--work:#8af5c0;--personal:#86dcff;--card:#ffffff;--gl:max(4vw,16px,env(safe-area-inset-left,0px));--gr:max(4vw,16px,env(safe-area-inset-right,0px));--disp:Outfit,"Avenir Next",system-ui,sans-serif}
+   LAYOUT laptop: photo and name in the centre, themes around it (education top-left, research top-right, industry bottom-left, personal projects bottom-right), clusters outward from each theme; detail: visual left, text right; phone: photo then lists */
+:root{color-scheme:dark;--bg:#2a2f66;--bg2:#1b1f48;--lit:#3a4186;--ink:#14142e;--mute:#c6c9ee;--sun:#f7a45c;--research:#f7dd7c;--industry:#9be8c5;--education:#f6b3cb;--personal:#9bd6f7;--card:#ffffff;--gl:max(4vw,16px,env(safe-area-inset-left,0px));--gr:max(4vw,16px,env(safe-area-inset-right,0px));--disp:Outfit,"Avenir Next",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg) radial-gradient(1100px 760px at 50% 54%,var(--lit) 0%,var(--bg) 48%,var(--bg2) 100%) fixed;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--bg) radial-gradient(1100px 760px at 50% 48%,var(--lit) 0%,var(--bg) 50%,var(--bg2) 100%) fixed;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 a{color:inherit}
 .slide{position:relative;height:100%;overflow:hidden}
-.head{position:absolute;top:clamp(18px,3.6vh,40px);left:var(--gl);z-index:3;max-width:min(440px,34vw)}
-h1{font:700 clamp(30px,3.1vw,46px)/1.02 var(--disp);letter-spacing:-.02em;margin:0}
-.tag{margin:8px 0 14px;color:var(--mute);font-size:15px;line-height:1.45}
-.key{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0;padding:0;list-style:none}
-.key button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;font:600 13px var(--disp);padding:4px 10px 4px 8px;border-radius:99px;color:#fff;background:rgb(255 255 255/.08)}
-.key button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.key button:hover,.key button:focus-visible{background:rgb(255 255 255/.18)}
-.langs{position:absolute;top:clamp(18px,3.6vh,40px);right:var(--gr);display:flex;gap:6px;margin:0;padding:0;list-style:none;z-index:3}
-.langs li{font:500 13px var(--disp);padding:3px 11px;border-radius:99px;border:1px solid rgb(255 255 255/.22);color:var(--mute)}
+.head{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(300px,24vw);text-align:center}
+h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin:0}
+.tag{margin:6px 0 0;color:var(--mute);font-size:14.5px;line-height:1.4}
 #rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sun{position:absolute;perspective:900px;z-index:1}
-.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 7px var(--sun),0 0 0 22px rgb(255 138 61/.16),0 0 90px 30px rgb(255 138 61/.28)}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 7px var(--sun),0 0 0 20px rgb(247 164 92/.14),0 0 80px 26px rgb(247 164 92/.2)}
 .face img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;display:block}
 .gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,35%),rgb(255 255 255/.22),transparent 55%)}
-.pl{position:absolute;z-index:2;display:grid;justify-items:center;gap:7px;width:150px;margin-left:-75px;border:0;background:none;padding:0;cursor:pointer;text-align:center;transition:opacity .25s}
-.orb{width:var(--s,62px);height:var(--s,62px);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--c);color:var(--ink);font:700 14px/1 var(--disp);box-shadow:0 0 0 3px var(--c),0 6px 18px rgb(8 10 80/.35);transition:transform .2s}
+/* overview: four themes as planets, their items as moons */
+.grp{transition:opacity .25s}
+.dim .grp:not(.on){opacity:.4}
+.hub{position:absolute;z-index:2;width:var(--D,96px);height:var(--D,96px);border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;background:var(--c);color:var(--ink);font:700 clamp(13px,1.1vw,17px)/1.1 var(--disp);padding:8px;box-shadow:0 0 0 5px rgb(255 255 255/.12),0 10px 26px rgb(8 10 60/.4);transition:transform .2s}
+.hub:hover,.hub.on{transform:scale(1.06)}
+.hub:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.pl{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;text-decoration:none}
+.orb{flex:none;width:var(--s,62px);height:var(--s,62px);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--c);color:var(--ink);font:700 14px/1 var(--disp);box-shadow:0 0 0 3px var(--c),0 6px 18px rgb(8 10 60/.35);transition:transform .2s}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
 .orb.dark{background:#0a0a0a;color:#fff;font-size:26px}
-.pl b{display:block;font:600 14px/1.2 var(--disp);color:#fff;text-shadow:0 1px 8px rgb(10 12 90/.5)}
-.pl small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.pl:hover .orb,.pl.on .orb{transform:scale(1.14)}
+.lb{display:none;max-width:260px}
+.fl{display:none;position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap}
+.fan .fl{display:block}
+.pl b{display:block;font:600 16px/1.2 var(--disp);color:#fff}
+.pl small{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:2px}
+.pl .orb{font-size:calc(var(--s)*.27);box-shadow:0 0 0 2px var(--c),0 4px 12px rgb(8 10 60/.3)}
+.pl .orb.txt{background:color-mix(in srgb,var(--c) 20%,var(--bg2));color:var(--c)}
+.pl .orb.dark{font-size:calc(var(--s)*.5)}
+.lg{position:absolute;z-index:1;left:calc(var(--s)*.66);bottom:calc(var(--s)*-.1);width:calc(var(--s)*.42);height:calc(var(--s)*.42);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--bg2),0 2px 6px rgb(8 10 60/.4)}
+.lg.l{left:calc(var(--s)*-.08)}
+.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.pl:hover,.pl.on{z-index:4}
+.pl:hover .orb,.pl.on .orb{transform:scale(1.1)}
 .pl:focus-visible{outline:none}
 .pl:focus-visible .orb{outline:3px solid #fff;outline-offset:4px}
-.dim .pl:not(.on){opacity:.38}
-.hint{position:absolute;left:var(--gl);bottom:max(20px,env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute);margin:0;z-index:1}
+.tip{position:absolute;z-index:6;transform:translateX(-50%);width:max-content;max-width:320px;margin:0;padding:7px 13px;border-radius:11px;background:rgb(15 17 44/.95);box-shadow:0 8px 22px rgb(6 8 40/.5);font-size:14px;font-weight:500;line-height:1.35;text-align:center;pointer-events:none}
 /* stacked layout */
 .stack .slide{height:auto;overflow:visible;padding:28px var(--gr) 48px var(--gl)}
-.stack .head{position:static;max-width:none}
-.stack .langs{position:static;margin-top:12px}
-.stack .sun{position:relative;width:min(58vw,240px);aspect-ratio:1;margin:44px auto 48px}
-.stack #rings,.stack .hint,.stack .key{display:none}
-.stack .grp{margin-bottom:28px}
-.stack .grp h2{display:flex;align-items:center;gap:8px;font:700 18px var(--disp);margin:0 0 10px}
-.stack .grp h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-.stack .pl{position:static;width:auto;margin:0;grid-template-columns:48px minmax(0,1fr);justify-items:start;align-items:center;text-align:left;gap:12px;padding:6px 0}
-.stack .orb{--s:48px}
-.grp h2{display:none}
+.stack .head{position:static;transform:none;width:auto;max-width:none;text-align:left}
+.stack .sun{position:relative;width:min(58vw,240px);aspect-ratio:1;margin:40px auto 44px}
+.stack #rings,.stack .tip{display:none}
+.stack .grp{display:grid;justify-items:start;gap:10px;margin-bottom:30px}
+.stack .hub{position:static;width:auto;height:auto;border-radius:99px;padding:7px 16px;font-size:16px;box-shadow:none}
+.stack .pl{position:relative;left:auto;top:auto;--s:46px!important}
+.stack .lb{display:block}
+.stack .fan .fl{display:none}
 /* detail */
-#detail{min-height:100%;padding:clamp(16px,3vh,32px) var(--gr) 48px var(--gl);animation:in .28s ease-out}
+#detail{min-height:100%;padding:clamp(16px,3vh,32px) var(--gr) 40px var(--gl);animation:in .28s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(16px,3vh,28px)}
 .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 15px var(--disp);padding:10px 18px;border-radius:99px;background:rgb(255 255 255/.12);min-height:24px}
@@ -69,27 +76,41 @@ h1{font:700 clamp(30px,3.1vw,46px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .nav{display:flex;gap:6px;align-items:center}
 .count{font:600 14px var(--disp);color:var(--mute);padding:0 8px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.5vw,56px);align-items:start}
-.stage{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(12px,1.6vw,22px);box-shadow:0 30px 60px -20px rgb(5 8 90/.55)}
+.stage{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(12px,1.6vw,22px);box-shadow:0 30px 60px -20px rgb(8 10 50/.55)}
 .tabs{display:flex;gap:4px;margin:0 0 12px;padding:4px;background:#f0f0f8;border-radius:99px;width:max-content}
 .tabs button{all:unset;cursor:pointer;font:600 14px var(--disp);padding:6px 14px;border-radius:99px;color:#4b4a70}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .tabs button:focus-visible{outline:2px solid var(--bg)}
 .shot{display:grid;place-items:center;background:#f6f6fb;border-radius:14px;overflow:hidden;min-height:260px}
 .shot img{display:block;max-width:100%;max-height:62vh;object-fit:contain}
-.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
-.thumbs button{all:unset;cursor:pointer;flex:none;width:92px;height:58px;border-radius:9px;overflow:hidden;background:#f0f0f8;outline:2px solid transparent;outline-offset:1px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding:3px}
+.thumbs button{all:unset;cursor:pointer;flex:0 1 92px;min-width:56px;height:58px;border-radius:9px;overflow:hidden;background:#f0f0f8;outline:2px solid transparent;outline-offset:1px}
 .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs button[aria-current=true]{outline-color:var(--bg)}
 .thumbs button:focus-visible{outline-color:var(--ink)}
-.cap{font-size:13px;color:#5b5a7a;margin:10px 4px 0}
+.cap{font:600 14px var(--disp);color:#4b4a70;margin:10px 4px 0}
+.cap a{color:inherit}
+.pdf{height:62vh;border-radius:14px;overflow:hidden;background:#f6f6fb}
+.pdf iframe{display:block;width:100%;height:100%;border:0}
 .browser{border:1px solid #dcdcea;border-radius:12px;overflow:hidden}
 .browser .chrome{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#f1f1f7;border-bottom:1px solid #dcdcea;font-size:12px;color:#6b6a8a}
 .browser .chrome i{width:10px;height:10px;border-radius:50%;background:#d0d0e0}
 .browser .chrome span{margin-left:8px}
-.browser img{display:block;width:100%}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);padding:8px}
-.phones div{border-radius:26px;background:#0b0b0f;padding:6px;box-shadow:0 10px 24px rgb(0 0 0/.18)}
-.phones img{display:block;width:100%;border-radius:21px}
+.browser img{display:block;width:100%;cursor:zoom-in}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.phones button{all:unset;cursor:zoom-in;display:block;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgb(20 20 46/.12);transition:transform .18s,box-shadow .18s}
+.phones button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgb(20 20 46/.18)}
+.phones button:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.phones img{display:block;width:100%;height:auto}
+.lbx{position:fixed;inset:0;z-index:20;background:rgb(14 16 42/.88);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;animation:fade .14s ease-out}
+@keyframes fade{from{opacity:0}}
+.lbx[hidden]{display:none}
+.lbx img{max-height:84vh;max-width:min(90vw,1120px);border-radius:16px;box-shadow:0 24px 60px rgb(0 0 0/.5);display:block}
+.lbx .x{position:fixed;top:20px;right:24px}
+.lbx .pn{position:fixed;top:50%;transform:translateY(-50%)}
+.lbx .pn.l{left:20px}
+.lbx .pn.r{right:20px}
+.lbx .pg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:85vw;text-align:center;font:600 14px var(--disp);color:#fff;background:rgb(255 255 255/.14);padding:6px 16px;border-radius:99px}
 .poster{aspect-ratio:4/3;border:2px dashed #c3c2dc;border-radius:14px;padding:5%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:5%;position:relative;background:#fafaff}
 .poster .ph{background:var(--c);border-radius:8px;padding:3% 4%;font:700 clamp(14px,1.4vw,19px)/1.2 var(--disp)}
 .poster .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
@@ -98,14 +119,40 @@ h1{font:700 clamp(30px,3.1vw,46px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .poster i.f{height:auto;aspect-ratio:4/3;background:color-mix(in srgb,var(--c) 35%,#eeeef8)}
 .poster .badge{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:600 14px var(--disp);padding:8px 16px;border-radius:99px;white-space:nowrap}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.facts div{background:color-mix(in srgb,var(--c) 30%,#fff);border-radius:16px;padding:18px 18px 16px}
+.facts div{background:color-mix(in srgb,var(--c) 32%,#fff);border-radius:16px;padding:18px 18px 16px}
 .facts strong{display:block;font:700 clamp(30px,3.2vw,46px)/1 var(--disp);letter-spacing:-.02em}
+.facts strong.w{font-size:clamp(21px,2vw,29px);line-height:1.1;letter-spacing:-.01em}
 .facts span{display:block;margin-top:8px;font-size:14px;color:#34335a;line-height:1.4}
-.pubs{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:0}
-.pubs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 4px;border-top:1px solid #ececf4;font-size:14px;line-height:1.35}
-.pubs em{font-style:normal;font:600 13px var(--disp);color:#4b4a70;white-space:nowrap}
+.rows{display:grid;gap:10px}
+.rows div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:3px 16px;align-items:baseline;background:color-mix(in srgb,var(--c) 28%,#fff);border-radius:16px;padding:13px 18px}
+.rows em{font:700 15px var(--disp);font-style:normal;color:#4b4a70}
+.rows b{font:700 clamp(17px,1.5vw,21px)/1.2 var(--disp)}
+.rows span{grid-column:2;font-size:14px;line-height:1.4;color:#34335a}
+.blks{display:grid;gap:12px}
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center;text-decoration:none;background:color-mix(in srgb,var(--c) 28%,#fff);border-radius:18px;padding:14px 18px;outline:2px solid transparent;transition:outline-color .12s}
+.blk:hover,.blk:focus-visible{outline-color:var(--ink)}
+.blk .orb{--s:46px;font-size:12px;box-shadow:none;background:#fff}
+.blk .orb.dark{background:#0a0a0a;font-size:22px}
+.blk b{display:block;font:700 clamp(17px,1.45vw,20px)/1.2 var(--disp)}
+.blk small{display:block;font-size:13px;color:#4b4a70;margin-top:2px}
+.blk ul{grid-column:1/-1;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 18px}
+.blk li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.35;color:#24233f}
+.blk .bt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.blk .bt i{font-style:normal;font-size:13.5px;font-weight:500;line-height:1.2;padding:5px 11px;border-radius:99px;background:#fff;color:#24233f;white-space:nowrap}
+.blk li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.facts.row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facts.row div{padding:14px 14px 12px}
+.facts.row strong{font-size:clamp(26px,2.5vw,36px)}
+.facts.row span{font-size:13px;margin-top:6px}
+.stage h3{font:700 14px var(--disp);color:#4b4a70;margin:18px 4px 8px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:2px 12px}
+.work{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:5px 6px;border-radius:12px;text-decoration:none}
+.work:hover,.work:focus-visible{background:#f0f0f8}
+.work .orb{--s:36px;font-size:11px;box-shadow:none}
+.work b{display:block;font:600 14.5px/1.25 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.work small{display:block;font-size:12.5px;line-height:1.25;color:#5b5a7a}
 .kind{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:var(--ink);font:700 13px var(--disp);padding:4px 12px;border-radius:99px;margin:0}
-.txt h2{font:700 clamp(28px,3vw,44px)/1.06 var(--disp);letter-spacing:-.02em;margin:14px 0 8px}
+.txt h2{font:700 clamp(26px,2.8vw,42px)/1.06 var(--disp);letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
 .by{margin:0 0 4px;color:var(--mute);font-size:15px}
 .by strong{color:#fff;font-weight:600}
 .meta{margin:0 0 18px;font:600 15px var(--disp);color:var(--c)}
@@ -114,8 +161,13 @@ h1{font:700 clamp(30px,3.1vw,46px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:1.5}
 .steps b{width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ink);display:grid;place-items:center;font:700 14px var(--disp)}
+.pts{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.pts li{position:relative;padding-left:20px;font-size:15px;line-height:1.5}
+.pts li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pts b{font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 22px}
 .chips li{font-size:13px;padding:4px 11px;border-radius:99px;background:rgb(255 255 255/.12)}
+.chips.big li{font:600 15px var(--disp);padding:6px 14px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--disp);text-decoration:none;padding:8px 14px;border-radius:99px;background:#fff;color:var(--ink)}
 .links a:hover{background:var(--c)}
@@ -125,181 +177,245 @@ h1{font:700 clamp(30px,3.1vw,46px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .sibs a{flex:none;display:grid;justify-items:center;gap:6px;width:96px;text-align:center;text-decoration:none;font:600 13px/1.2 var(--disp)}
 .sibs a .orb{--s:48px;font-size:12px}
 .sibs a[aria-current=page] .orb{outline:3px solid #fff;outline-offset:3px}
-.tell{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:16px;font-size:14px;line-height:1.5}
-.task{background:#f6f6fb;border-radius:10px;padding:10px 12px;font-size:13px;color:#4a4970;margin-bottom:10px}
-.err{background:#ffe1e6;text-decoration:line-through;text-decoration-color:#d9264a;border-radius:3px;padding:0 2px}
-.fix{background:#d8f8e6;color:#0b6b3a;border-radius:3px;padding:0 3px;font-weight:600}
-.note{font-size:12px;color:#5b5a7a;border-left:3px solid #d9264a;padding-left:8px;margin-top:10px}
-.rub{display:grid;gap:9px;align-content:start}
-.rub .lv{font:700 36px/1 var(--disp)}
-.rub .row{font-size:12px;color:#4a4970}
-.rub .bar2{height:7px;border-radius:4px;background:#eceaf6;margin-top:4px;overflow:hidden}
-.rub .bar2 i{display:block;height:100%;background:var(--bg);border-radius:4px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.tell{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.facts strong{font-size:28px}}
-@media(prefers-reduced-motion:reduce){#detail{animation:none}.orb{transition:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.facts.row{grid-template-columns:repeat(2,minmax(0,1fr))}.works{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.blk ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:780px) and (min-width:901px){#detail{padding-bottom:20px}.bar{margin-bottom:14px}.txt h2{font-size:clamp(24px,2.4vw,32px);margin-top:10px}.meta{margin-bottom:12px}.sum{font-size:16px;margin-bottom:14px}.pts,.steps,.chips{margin-bottom:14px}.pts{gap:5px}.txt h3{margin-bottom:7px}}
+@media(max-width:520px){.phones{gap:6px}.facts strong{font-size:28px}}
+@media(prefers-reduced-motion:reduce){#detail,.lbx{animation:none}.orb,.pl,.phones button{transition:none}}
 </style>
 </head>
 <body>
 <div class="slide" id="slide">
   <svg id="rings" aria-hidden="true"></svg>
-  <div class="head">
+  <div class="head" id="head">
     <h1>Artur Jesslen</h1>
-    <p class="tag">3D computer vision researcher, finishing my PhD at the University of Freiburg. Based in Zürich.</p>
-    <ul class="key" id="key"></ul>
+    <p class="tag">Machine learning, 3D computer vision and product building.</p>
   </div>
-  <ul class="langs" aria-label="Languages"><li>Français</li><li>Deutsch</li><li>English</li><li>Eesti</li></ul>
   <div class="sun" id="sun"><div class="face" id="face"><img src="img/artur.jpg" alt="Portrait of Artur Jesslen"><div class="gloss" id="gloss"></div></div></div>
-  <p class="hint" id="hint">Click any planet to open it</p>
   <div id="planets"></div>
+  <p class="tip" id="tip" hidden></p>
 </div>
 <main id="detail" hidden></main>
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview"></div>
 
 <script>
 {
 /* ---------- content: edit here ---------- */
 const GROUPS=[
- {id:'research',label:'Current research',angles:[249,270,291],rings:[2,2,2]},
- {id:'papers',label:'Published papers',angles:[143,156,169,191,204,217],rings:[2,1,2,2,1,2]},
- {id:'work',label:'Education & work',angles:[-34,-12,12,34],rings:[2,1,2,1]},
- {id:'personal',label:'Personal projects',angles:[58,90,122],rings:[2,2,2]}
-];
+ {id:'education',label:'Education'},
+ {id:'research',label:'Research'},
+ {id:'industry',label:'Industry'},
+ {id:'personal',label:'Personal projects'}];
 const ME='Artur Jesslen';
+/* theme:true items are the four theme pages; s is the theme an item belongs to; s:'paper' items open from the Research page */
 const ITEMS=[
- {id:'geometry-matters',g:'research',name:'Geometry Matters',sub:'under review',thumb:'img/t-gm.webp',
+ {id:'education',theme:true,name:'Education',sub:'EPFL and University of Freiburg',
+  title:'Education',meta:'EPFL, Lausanne, and University of Freiburg',
+  sum:'Bachelor’s in microengineering and master’s in robotics at EPFL, a master’s thesis at the Max Planck Institute for Informatics, then a PhD in computer vision at the University of Freiburg.',
+  rows:[['2016–2019','BSc in Microengineering, EPFL','Third year on exchange at NTU Singapore'],['2019–2022','MSc in Robotics, EPFL','Specialisation in mobile robotics'],['Thesis','MPI-INF, Saarbrücken','3D hand pose estimation from a multi-view setup of RGB and event cameras'],['2022–now','PhD in Computer Science, University of Freiburg','Generative Intelligence Lab, supervised by Prof. Adam Kortylewski and Prof. Abhinav Valada']],
+  steps:['Project at the VITA lab: multi-modal trajectory prediction with cVAEs','Project at the Biorobotics Laboratory: real-time estimation of ground reaction forces during human gait','Head of IT and Logistics of the EPFL-UNIL Entrepreneur Club, 2019 to 2021'],tags:['microengineering','robotics','computer vision','sensor fusion']},
+
+ {id:'research',theme:true,name:'Research',sub:'PhD, University of Freiburg',
+  title:'PhD, Generative Intelligence Lab, University of Freiburg',meta:'Thesis submitted December 2026, defence around February 2027',
+  sum:'Four years on generative, 3D-aware computer vision, published at CVPR, ICCV, ECCV, ICLR and TPAMI.',
+  facts:[['13','papers, 9 of them peer-reviewed'],['5','as first or co-first author'],['6','student theses and projects supervised'],['70+','papers reviewed for vision and ML venues']],
+  themes:['Robust recognition','3D pose','Semantic correspondence','Self-supervised learning','Foundation models'],
+  steps:['Large-scale self-supervised training','Outstanding Reviewer at CVPR, ECCV and NeurIPS 2026','Workshop organisation','Student supervision'],
+  tags:['PyTorch','HPC'],works:true},
+
+ {id:'industry',theme:true,name:'Industry',sub:'Midokura (Sony Group) and Ouay',
+  title:'Industry',meta:'AI/ML researcher at Midokura, full-stack developer at Ouay',
+  sum:'Taking research models to production constraints on embedded hardware, and building the full-stack software behind a voice-controlled device.',
+  blocks:[{to:'midokura',name:'Midokura (Sony Group)',sub:'AI/ML Researcher, Barcelona, February to August 2021',pts:['Pose estimation and point tracking','From prototype to embedded hardware','Quantization: QAT, PTQ, QFT','Low-power and low-memory devices']},
+   {to:'ouay',name:'Ouay',sub:'Full-stack Developer, Lausanne, July 2019 to February 2021',pts:['From prototype to a working product','Front end: client and server software','Back end: data architecture, database and APIs','Monitoring of hardware failures on the devices']}],
+  themes:['Prototype to product','Edge deployment','Model quantization','Full-stack development','Data architecture','Hardware monitoring'],
+  steps:['Technical problems seen from the product side: requirements, system constraints and the needs of the end user']},
+ {id:'midokura',s:'industry',name:'Midokura',sub:'Sony Group',thumb:'img/t-midokura.webp',
+  title:'AI/ML Researcher, Midokura (Sony Group)',meta:'Barcelona, February to August 2021',
+  sum:'Designed from scratch a pose estimation and point tracking system for edge devices, taking state-of-the-art research models from prototype to embedded hardware.',
+  facts:[['Human pose estimation','system designed from scratch for edge devices'],['Point tracking','from research prototype to embedded hardware'],['<16 MB','of memory on low-power embedded devices'],['Quantization','QAT, PTQ and QFT for deployment']],
+  steps:['Re-engineered research models to fit the device constraints','Model compression via quantization-aware training, post-training quantization and quantization-aware fine-tuning','Data pipelines, containers and CI/CD'],tags:['quantization','edge deployment','C++','Python']},
+ {id:'ouay',s:'industry',name:'Ouay',sub:'2019–2021',thumb:'img/t-ouay.webp',
+  title:'Full-stack Developer, Ouay',meta:'Lausanne, July 2019 to February 2021, part-time alongside my MSc',
+  sum:'A voice assistant that helps elderly people stay autonomous at home. I built the device software, the server and the API endpoints its iOS and Android apps are built on.',
+  facts:[['2 years','part-time, alongside the MSc'],['iOS + Android','companion apps'],['Device + server','client and server software'],['SQL','backend data and APIs']],
+  steps:['Client and server software for the voice-controlled device','API endpoints for the iOS and Android apps','Web front end in JavaScript and jQuery, back end in PHP and Laravel, SQL database'],tags:['full-stack','APIs','PHP','Laravel','SQL']},
+
+ {id:'personal',theme:true,name:'Personal projects',sub:'Tell, FinFlux and Pathly Maps',
+  title:'Personal projects',meta:'Three apps I designed, built and run myself',
+  sum:'I enjoy building my own apps with the latest technology. Two of them are built around LLM features: grading with structured outputs, retrieval, an agent with tools, and evals in CI.',
+  blocks:[{to:'tell',name:'Tell',sub:'Language exam trainer, in user testing',tags:['LLM grading','Structured outputs','STT','TTS','ElevenLabs','Handwriting transcription','RAG','Logging and monitoring','Prompt versioning in CI','Thumbs up/down feedback']},
+   {to:'finflux',name:'FinFlux',sub:'Encrypted, local-first finance app with LLM features',tags:['Golden answer set','CI evals against simpler baselines','Accuracy, F1, cost vs latency','Authentication','LLM gateway','Rate limits and cost caps','Text classification','Agent with tools','Prompt-injection tests']},
+   {to:'pathly',name:'Pathly Maps',sub:'iPhone and iPad app on the App Store',tags:['OAuth 2.0 with Strava','Apple App Attest','Rate-limit handling','Swift concurrency','GPX and polyline parsers','HealthKit']}],
+  tags:['agent loops with tool use','structured outputs','LLM evals','prompt design','Anthropic API','MCP'],tagsTitle:'LLM systems'},
+ {id:'tell',s:'personal',name:'Tell',sub:'language-exam trainer',glyph:'T',dark:true,
+  title:'Tell: Swiss language-exam trainer',meta:'Web app, in testing with real users',
+  sum:'Exam-style tasks for Swiss language tests, graded by an LLM against the official rubric. Built to prepare for my own German exam.',
+  themes:['LLM grading','Structured outputs','STT','TTS','Handwriting transcription','RAG','Logging and monitoring','Prompt versioning in CI','Thumbs up/down feedback'],themesTitle:'Key features',
+  tags:['Next.js','React','TypeScript','Supabase','Stripe','Vercel','Claude API','ElevenLabs','Vitest'],shots:['img/tell-1.webp','img/tell-2.webp','img/tell-3.webp','img/tell-4.webp','img/tell-5.webp','img/tell-6.webp','img/tell-7.webp','img/tell-8.webp'],browser:'Tell',
+  caps:['Practice dashboard with the weekly plan','Writing exercise','Marked mistakes with explanations','Speaking practice','Live conversation with the examiner','Feedback on the live conversation','Listening exercise','Reading exercise']},
+ {id:'finflux',s:'personal',name:'FinFlux',sub:'finance app',thumb:'img/t-finflux.webp',
+  title:'FinFlux: private finance app with an AI assistant',meta:'Web app in beta',
+  sum:'A personal finance app where data stays encrypted on your devices, with LLM categorisation and an agent that answers questions about your money.',
+  themes:['Golden answer set','CI evals against simpler baselines','Accuracy, F1, cost vs latency','Authentication','LLM gateway','Rate limits and cost caps','Text classification','Agent with tools','Prompt-injection tests','End-to-end encrypted sync'],themesTitle:'Key features',
+  tags:['Vue 3','TypeScript','IndexedDB','Firebase','Vercel functions','Claude API','AES-GCM','Chart.js'],
+  shots:['img/finflux-1.png','img/finflux-2.png','img/finflux-3.png','img/finflux-4.png','img/finflux-5.jpg','img/finflux-6.png','img/finflux-7.png','img/finflux-8.png'],browser:'finflux.ch',
+  caps:['Overview dashboard: net worth, monthly budget and recent activity','Cash-flow Sankey: income flowing into savings, needs and wants','Net worth over time across Pillar 3a, ETFs, savings and accounts','Monthly budget with category progress and rollover','Transactions ledger with CSV import and transfer detection','Transaction rules for automatic categorisation','Ask AI: natural-language assistant with explicit privacy scope','Accounts overview across checking, savings, credit and investments'],
+  links:[['finflux.ch','https://finflux.ch']]},
+ {id:'pathly',s:'personal',name:'Pathly Maps',sub:'iOS app',thumb:'img/t-pathly.webp',
+  title:'Pathly Maps',meta:'iOS app on the App Store',
+  sum:'All your adventures, one map. Every run, hike, swim and ride from Apple Health, Strava and GPX files, shown together as routes or a personal heatmap.',
+  steps:['Import activities from Apple Health, Strava and GPX files','Process everything on the device; no data is collected','Explore all routes on one map, switch to a heatmap, or tap any outing for pace, elevation and weather'],
+  tags:['iOS','HealthKit','Strava API','MapKit','WeatherKit'],
+  phones:[
+    ['img/pathly-1.jpg','Every route. One map — runs, rides, hikes and swims together'],
+    ['img/pathly-2.jpg','Find your favorite paths — personal activity heatmap'],
+    ['img/pathly-3.jpg','Tap a route, see the story — Zmutt Trail Run map and detail sheet'],
+    ['img/pathly-4.jpg','Every outing in detail — distance, pace, climb and weather'],
+    ['img/pathly-5.jpg','See every climb — elevation and speed profiles'],
+    ['img/pathly-6.jpg','Bring in everything — import from Apple Health, Strava and GPX files']
+  ],
+  phoneTabs:['Map & routes','Details & import'],
+  links:[['App Store','https://apps.apple.com/app/pathly-maps/id6747246128']]},
+
+ {id:'geometry-matters',s:'paper',paper:'papers/geometry-matters.pdf',role:'first author',name:'Geometry Matters',sub:'under review, ICLR 2027',thumb:'img/t-gm.webp?v=2',
   title:'Geometry Matters: 3D Foundation Priors for Learning Semantic Correspondence',authors:'Artur Jesslen, Olaf Dünkel, Adam Kortylewski',meta:'Preprint 2026, under review',
   sum:'3D foundation models give semantic correspondence the geometric prior that 2D features lack. We turn them into supervision for learning 2D matching.',
   steps:['Reconstruct and canonicalise each object: SAM 3 + SAM 3D, render-and-compare pose refinement, yaw alignment','Generate geometry-grounded pseudo-labels: fused DINO, Stable Diffusion and PartField features, filtered by cycle consistency','Train lightweight adapters on frozen DINO and Stable Diffusion backbones'],
   tags:['SAM 3D','PartField','nvdiffrast','DINOv2','Stable Diffusion'],figs:['img/gm-1.webp','img/gm-2.webp'],poster:true},
- {id:'sam4d',g:'research',name:'SAM4D',sub:'CVPR submission',glyph:'4D',
-  title:'SAM4D: SAM 3D for video',meta:'CVPR submission, with a student I supervise',
+ {id:'sam4d',s:'paper',paper:'papers/sam4d.pdf',role:'first author',name:'SAM4D',sub:'under review, CVPR 2027',thumb:'img/t-sam4d.webp',
+  title:'SAM 4D: Temporally Coherent Online Object Reconstruction',meta:'Under review at CVPR 2027',
   sum:'Extends SAM 3D from single images to video, so objects are reconstructed consistently over time.',
   steps:['Start from SAM 3D single-image reconstruction','Extend it to video sequences, consistent over time','The student runs the experiments; I guide the method and the paper'],
-  tags:['video','4D reconstruction','supervision'],poster:true},
- {id:'correspond-anything',g:'research',name:'CorrespondAnything',sub:'ongoing',glyph:'2D·3D',
-  title:'CorrespondAnything',meta:'Ongoing project',
-  sum:'One model that takes an RGB image and outputs both 2D and 3D semantic features, trained on a unified pool of correspondence datasets.',
-  steps:['Distil the SAM 3D backbone into a student, CleanDIFT-style, from its clean 3D latent','Add a semantic branch trained with correspondence losses','Train on SPair-71k, PF-PASCAL, AP-10K, PASCAL3D+, Animal3D and KeypointNet; test on held-out SOCO and HouseCorr3D'],
-  tags:['distillation','flow matching','multi-dataset training'],poster:true},
-
- {id:'morpheus',g:'papers',name:'Morpheus',sub:'ECCV 2026',thumb:'img/t-morpheus.webp',
+  tags:['video','4D reconstruction','supervision'],figs:['img/sam4d-1.webp'],poster:true},
+ {id:'dense-eval',s:'paper',paper:'papers/dense-correspondence.pdf',posterImg:'img/eval-poster.webp',role:'first author',name:'Dense correspondence evaluation',sub:'under review, ICLR 2027',thumb:'img/t-eval.webp',
+  title:'Semantic Correspondence is a Dense Prediction Task: it Should Be Evaluated as One',authors:'Artur Jesslen, Adam Kortylewski',meta:'Under review at ICLR 2027',
+  figs:['img/eval-1.webp'],poster:true},
+ {id:'morpheus',s:'paper',posterImg:'img/morpheus-poster.webp',role:'co-first author',name:'Morpheus',sub:'ECCV 2026',thumb:'img/t-morpheus.webp?v=2',
   title:'Category-Level 3D Correspondence in Camera Space via Morphable Object Priors',authors:'Leonhard Sommer*, Artur Jesslen*, Basavaraj Sunagad, Adam Kortylewski',meta:'ECCV 2026, co-first author',
   sum:'Morpheus finds category-level 3D correspondence in camera space using morphable object priors. We also release HouseCorr3D: 178k images across 50 household categories, with amodal labels.',
   steps:['Fit a morphable category prior to each object','Read correspondences off the shared deformable shape, in camera space','Evaluate on HouseCorr3D, including occluded points'],
   tags:['morphable models','benchmark','amodal correspondence'],figs:['img/morpheus-1.webp','img/morpheus-2.webp','img/morpheus-3.webp'],poster:true,
   links:[['Paper','https://arxiv.org/abs/2605.28257'],['Project page','https://genintel.github.io/HouseCorr3D/'],['Code','https://github.com/GenIntel/HouseCorr3D'],['Dataset','https://huggingface.co/datasets/GenIntelLab/HouseCorr3D']]},
- {id:'cave',g:'papers',name:'CAVE',sub:'ICLR 2026',thumb:'img/t-cave.webp',
+ {id:'cave',s:'paper',href:'https://arxiv.org/abs/2503.13429',name:'CAVE',sub:'ICLR 2026',thumb:'img/t-cave.webp',
   title:'Interpretable 3D Neural Object Volumes for Robust Conceptual Reasoning',authors:'Nhi Pham, Artur Jesslen, Bernt Schiele, Adam Kortylewski, Jonas Fischer',meta:'ICLR 2026',
   sum:'CAVE is a concept-based classifier built on neural object volumes. It is robust to out-of-distribution shifts and interpretable by design.',
   steps:['Learn geometrically grounded concepts from neural object volumes','Attribute them back to the image with a 3D-aware LRP','Measure concept stability across viewpoints with the 3D-C metric'],
   tags:['explainable AI','3D-aware','robustness'],figs:['img/cave-1.webp'],poster:true,links:[['Paper','https://arxiv.org/abs/2503.13429']]},
- {id:'cns-bench',g:'papers',name:'CNS-Bench',sub:'ICCV 2025',thumb:'img/t-cns.webp',
+ {id:'cns-bench',s:'paper',href:'https://arxiv.org/abs/2507.17651',name:'CNS-Bench',sub:'ICCV 2025',thumb:'img/t-cns.webp',
   title:'CNS-Bench: Benchmarking Image Classifier Robustness Under Continuous Nuisance Shifts',authors:'Olaf Dünkel, Artur Jesslen, Jiahao Xie, Christian Theobalt, Christian Rupprecht, Adam Kortylewski',meta:'ICCV 2025',
   sum:'Generates continuous nuisance shifts such as snow with diffusion models, to find exactly where image classifiers start to fail.',
   steps:['Apply a nuisance to real images at a controllable strength with diffusion models','Sweep the strength continuously','Measure the point where each classifier breaks'],
   tags:['diffusion models','benchmark','robustness'],figs:['img/cns-1.webp'],poster:true,
   links:[['Paper','https://arxiv.org/pdf/2507.17651'],['Project page','https://genintel.github.io/CNS'],['Code','https://github.com/odunkel/CNS-Bench']]},
- {id:'ood-cv-v2',g:'papers',name:'OOD-CV-v2',sub:'TPAMI 2024',thumb:'img/t-ood.webp',
+ {id:'ood-cv-v2',s:'paper',href:'https://arxiv.org/abs/2304.10266',name:'OOD-CV-v2',sub:'TPAMI 2024',thumb:'img/t-ood.webp',
   title:'OOD-CV-v2: An Extended Benchmark for Robustness to Out-of-Distribution Shifts of Individual Nuisances',authors:'Bingchen Zhao, Jiahao Wang, Wufei Ma, Artur Jesslen, Siwei Yang, Shaozuo Yu, Oliver Zendel, Christian Theobalt, Alan Yuille, Adam Kortylewski',meta:'TPAMI 2024',
   sum:'Real images where a single nuisance factor shifts at a time (shape, 3D pose, texture, context, weather, occlusion), so failures can be traced to their cause.',
   steps:['Collect natural images where one nuisance factor is out of distribution','Evaluate classification, detection and pose estimation under each shift','Show which factors break which models, and by how much'],
   tags:['benchmark','robustness','OOD'],figs:['img/ood-1.webp'],poster:true,
   links:[['Paper','https://arxiv.org/abs/2304.10266'],['Project page','https://bzhao.me/OOD-CV/']]},
- {id:'novum',g:'papers',name:'NOVUM',sub:'ECCV 2024',thumb:'img/t-novum.webp',
+ {id:'novum',s:'paper',posterImg:'img/novum-poster.webp',role:'first author',name:'NOVUM',sub:'ECCV 2024',thumb:'img/t-novum.webp?v=2',
   title:'NOVUM: Neural Object Volumes for Robust Object Classification',authors:'Artur Jesslen, Guofeng Zhang, Angtian Wang, Wufei Ma, Alan Yuille, Adam Kortylewski',meta:'ECCV 2024, first author',
   sum:'Represents each object category as a 3D neural object volume, so classification stays robust under occlusion and out-of-distribution shifts.',
   steps:['Each category is a 3D volume of Gaussians carrying learned features','Image features are matched against every category volume','The best-matching volume gives the class, guided by 3D structure'],
   tags:['3D-aware classification','robustness','OOD'],figs:['img/novum-1.webp','img/novum-2.webp','img/novum-3.webp'],poster:true,
   links:[['Paper','https://arxiv.org/pdf/2305.14668'],['Project page','https://artur.jesslen.ch/NOVUM'],['Code','https://github.com/GenIntel/NOVUM']]},
- {id:'unsupervised-pose',g:'papers',name:'Unsupervised 3D pose',sub:'CVPR 2024',thumb:'img/t-pose.webp',
+ {id:'unsupervised-pose',s:'paper',href:'https://arxiv.org/abs/2407.04384',name:'Unsupervised 3D pose',sub:'CVPR 2024',thumb:'img/t-pose.webp',
   title:'Unsupervised Learning of Category-Level 3D Pose from Object-Centric Videos',authors:'Leonhard Sommer, Artur Jesslen, Eddy Ilg, Adam Kortylewski',meta:'CVPR 2024',
   sum:'Learns category-level 3D object pose without any pose annotations, from casually captured object-centric videos.',
   steps:['Build a category-level 3D representation from object-centric videos','Learn features that match images to it','Estimate the 3D pose of unseen instances'],
   tags:['3D pose','self-supervision'],figs:['img/pose-1.webp'],poster:true,
-  links:[['Paper','https://openaccess.thecvf.com/content/CVPR2024/papers/Sommer_Unsupervised_Learning_of_Category-Level_3D_Pose_from_Object-Centric_Videos_CVPR_2024_paper.pdf'],['Project page','https://generative-vision-robust-learning.github.io/uns-obj-pose3d'],['Code','https://github.com/Generative-Vision-Robust-Learning/uns-obj-pose3d']]},
-
- {id:'phd',g:'work',name:'PhD, Freiburg',sub:'final year',glyph:'PhD',
-  title:'PhD, Generative Intelligence Lab, University of Freiburg',meta:'Thesis submitted December 2026, defence around February 2027',
-  sum:'Four years on generative, 3D-aware computer vision: robustness, 3D pose, and semantic correspondence grounded in 3D.',
-  facts:[['9','peer-reviewed papers at CVPR, ICCV, ECCV, ICLR and TPAMI'],['32','A100 GPUs for self-supervised training on JUWELS'],['5','BSc and MSc students supervised'],['70+','papers reviewed for vision and ML venues']],
-  steps:['Outstanding Reviewer at CVPR, ECCV and NeurIPS 2026','Co-organised workshops at ICCV 2023, ECCV 2024, ICCV 2025 and NeurIPS 2026','Taught from C++ programming to deep-learning seminars'],
-  tags:['PyTorch','HPC','teaching'],pubs:true},
- {id:'midokura',g:'work',name:'Midokura',sub:'Sony Group',glyph:'Sony',
-  title:'Midokura, Sony Group',meta:'Edge AI',
-  sum:'Took pose estimation and point tracking models from research code to low-power embedded devices.',
-  facts:[['<16 MB','device memory budget'],['QAT · PTQ · QFT','quantisation methods used'],['2','model families: pose estimation, point tracking'],['C++','on device, Python for training']],
-  steps:['Quantisation-aware training and post-training quantisation','Quantisation-aware fine-tuning to recover accuracy','Data pipelines, containers and CI/CD'],tags:['quantisation','edge deployment','C++','Python']},
- {id:'ouay',g:'work',name:'Ouay',sub:'2019–2021',glyph:'Ouay',
-  title:'Ouay, Lausanne',meta:'Full-stack developer, part-time alongside my MSc, 2019 to 2021',
-  sum:'A voice assistant that helps elderly people stay autonomous at home. I built the device software, the server, the apps and the APIs between them.',
-  facts:[['2 years','part-time, alongside the MSc'],['iOS + Android','companion apps'],['Device + server','client and server software'],['SQL','backend data and APIs']],
-  steps:['Client and server software for the voice-controlled device','APIs for the iOS and Android apps','Data structures and device monitoring'],tags:['backend','mobile','APIs','SQL']},
- {id:'epfl',g:'work',name:'EPFL',sub:'BSc, MSc Robotics',glyph:'EPFL',
-  title:'BSc and MSc Robotics, EPFL',meta:'MSc specialisation in mobile robotics',
-  sum:'Bachelor’s and master’s at EPFL, ending with a master’s thesis on 3D hand pose at the Max Planck Institute for Informatics.',
-  facts:[['BSc + MSc','EPFL, Lausanne'],['Robotics','MSc, mobile robotics'],['MPI-INF','master’s thesis'],['RGB + events','thesis camera rig']],
-  steps:['Thesis: multi-view 3D hand pose from RGB and event cameras','Fused frame-based images with asynchronous event streams','Estimated 3D hand pose from all views'],tags:['robotics','computer vision','sensor fusion']},
-
- {id:'tell',g:'personal',name:'Tell',sub:'language-exam trainer',glyph:'T',dark:true,
-  title:'Tell: Swiss language-exam trainer',meta:'Web app, in testing with real users',
-  sum:'I built it to prepare for my own SDS German exam. It gives exam-style tasks and grades writing and speaking against the official rubric, marking every mistake.',
-  steps:['The learner writes, speaks, or photographs a handwritten answer to an exam-style task','Claude grades it against the SDS rubric with strict JSON outputs, marking each mistake','A RAG grammar tutor explains mistakes with citations; a live voice examiner runs mock interviews'],
-  tags:['Next.js','React','TypeScript','Supabase','Stripe','Vercel','Claude API','RAG','Vitest'],mock:'tell'},
- {id:'finflux',g:'personal',name:'FinFlux',sub:'finance app',thumb:'img/t-finflux.webp',
-  title:'FinFlux: private finance app with an AI assistant',meta:'Web app in beta',
-  sum:'A personal finance app where data stays encrypted on your devices, with LLM categorisation and an agent that answers questions about your money.',
-  steps:['Data lives in the browser (IndexedDB) and syncs end-to-end encrypted through Firestore','Transactions are categorised by rules, then merchant lookup, then an LLM: 71–77% automatic on 2,637 real transactions','An agent with 8 read-only tools answers questions in the browser: 102/102 correct, 132/132 injection attacks blocked'],
-  tags:['Vue 3','TypeScript','IndexedDB','Firebase','Vercel functions','Claude API','AES-GCM','Chart.js'],shots:['img/finflux-1.webp','img/finflux-2.webp','img/finflux-3.webp'],browser:'finflux.ch',
-  links:[['finflux.ch','https://finflux.ch']]},
- {id:'pathly',g:'personal',name:'Pathly Maps',sub:'iOS app',thumb:'img/t-pathly.webp',
-  title:'Pathly Maps',meta:'iOS app on the App Store',
-  sum:'All your adventures, one map. Every run, hike and ride from Apple Health, Strava and files, shown together so you can see which areas are still unexplored.',
-  steps:['Import activities from Apple Health, Strava and files','Process everything on the device; no data is collected','Draw every route on one map to reveal unexplored areas'],
-  tags:['iOS','HealthKit','Strava API','maps'],phones:['img/pathly-1.webp','img/pathly-2.webp','img/pathly-3.webp'],
-  links:[['App Store','https://apps.apple.com/app/pathly-maps/id6747246128']]}
+  links:[['Paper','https://openaccess.thecvf.com/content/CVPR2024/papers/Sommer_Unsupervised_Learning_of_Category-Level_3D_Pose_from_Object-Centric_Videos_CVPR_2024_paper.pdf'],['Project page','https://generative-vision-robust-learning.github.io/uns-obj-pose3d'],['Code','https://github.com/Generative-Vision-Robust-Learning/uns-obj-pose3d']]}
 ];
-const PUBS=[['Geometry Matters: 3D Foundation Priors for Learning Semantic Correspondence','Preprint 2026'],['Category-Level 3D Correspondence in Camera Space via Morphable Object Priors','ECCV 2026'],['Interpretable 3D Neural Object Volumes for Robust Conceptual Reasoning','ICLR 2026'],['CNS-Bench: Image Classifier Robustness Under Continuous Nuisance Shifts','ICCV 2025'],['Scaling 3D Compositional Models for Robust Classification and Pose Estimation','ICCV 2025'],['OOD-CV-v2: Robustness to OOD Shifts of Individual Nuisances','TPAMI 2024'],['NOVUM: Neural Object Volumes for Robust Object Classification','ECCV 2024'],['iNeMo: Incremental Neural Mesh Models for Class-Incremental Learning','ECCV 2024'],['Unsupervised Learning of Category-Level 3D Pose from Object-Centric Videos','CVPR 2024'],['Animal3D: A Comprehensive Dataset of 3D Animal Pose and Shape','ICCV 2023']];
+/* research bubbles and the list on the Research page: an item id, or a paper without its own page.
+   First-author papers have a page with figures and poster; the others carry href and open on arXiv */
+const WORKS=['sam4d',
+ 'dense-eval',
+ 'geometry-matters',
+ {name:'Two Global Crops Suffice',sub:'arXiv 2026',thumb:'img/t-crops.webp',href:'https://arxiv.org/abs/2609.28187'},
+ 'morpheus','cave','cns-bench',
+ {name:'Scaling 3D compositional models',sub:'ICCV 2025',thumb:'img/t-scaling.webp?v=2',href:'https://artur.jesslen.ch/assets/files/2025_ICCV_Scaling.pdf'},
+ 'ood-cv-v2','novum',
+ {name:'iNeMo',sub:'ECCV 2024',thumb:'img/t-inemo.webp',href:'https://arxiv.org/abs/2407.09271'},
+ 'unsupervised-pose',
+ {name:'Animal3D',sub:'ICCV 2023',thumb:'img/t-animal3d.webp?v=2',href:'https://arxiv.org/abs/2308.11737'}];
+/* second level of the overview: the bubbles clustered beside each theme. An item id (optionally {id,label,note}), or {glyph,name,sub,to} opening the page named in to.
+   Groups of three or fewer are fanned out and show label, note and years next to each bubble.
+   logos: one badge sits bottom-right of the bubble, two sit bottom-left and bottom-right */
+const MOONS={
+ education:[{glyph:'BSc',label:'Microengineering',years:'2016–2019',name:'BSc in Microengineering',sub:'EPFL, 2016–2019, third year on exchange at NTU Singapore',logos:['img/l-epfl.webp','img/l-ntu.webp']},
+  {glyph:'MSc',label:'Robotics',years:'2019–2022',name:'MSc in Robotics',sub:'EPFL, 2019–2022, master’s thesis at MPI-INF',logos:['img/l-epfl.webp','img/l-mpi.webp']},
+  {glyph:'PhD',label:'Computer Science',years:'2022–now',name:'PhD in Computer Science',sub:'University of Freiburg, 2022–now',to:'research',logos:['img/l-ufr.webp']}],
+ research:WORKS,
+ industry:[{id:'midokura',label:'Midokura (Sony)',note:'AI/ML researcher',years:'Feb–Aug 2021'},{id:'ouay',label:'Ouay',note:'Full stack dev',years:'2019–2021'}],
+ personal:['tell','finflux','pathly']};
 
 /* ---------- helpers ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const slide=$('slide'),sun=$('sun'),face=$('face'),gloss=$('gloss'),rings=$('rings'),planetsEl=$('planets'),detail=$('detail'),hint=$('hint');
+const root=document.documentElement,slide=$('slide'),sun=$('sun'),face=$('face'),gloss=$('gloss'),rings=$('rings'),planetsEl=$('planets'),detail=$('detail'),lbx=$('lbx');
 const faceImg=face.querySelector('img');
-const orb=(it,cls='')=>'<span class="orb'+(it.dark?' dark':'')+cls+'" style="--c:var(--'+it.g+')">'+(it.thumb?'<img src="'+it.thumb+'" alt="" loading="lazy">':esc(it.glyph||''))+'</span>';
-$('key').innerHTML=GROUPS.map(g=>'<li><button data-g="'+g.id+'" style="--c:var(--'+g.id+')">'+esc(g.label)+'</button></li>').join('');
-planetsEl.innerHTML=GROUPS.map(g=>'<div class="grp" style="--c:var(--'+g.id+')"><h2>'+esc(g.label)+'</h2>'+ITEMS.filter(i=>i.g===g.id).map((it,k)=>
-  '<button class="pl" data-id="'+it.id+'" data-g="'+g.id+'" data-a="'+g.angles[k]+'" data-r="'+g.rings[k]+'">'+orb(it)+'<span><b>'+esc(it.name)+'</b><small>'+esc(it.sub)+'</small></span></button>').join('')+'</div>').join('');
-const pls=[...document.querySelectorAll('.pl')];
+const PAPERS=ITEMS.filter(i=>i.s==='paper'&&!i.href);
+const byId=id=>ITEMS.find(i=>i.id===id);
+const grp=it=>it.theme?it.id:!it.s||it.s==='paper'?'research':it.s;
+const full=it=>it.sub+(it.role?', '+it.role:'');
+const orb=it=>'<span class="orb'+(it.dark?' dark':it.thumb?'':' txt')+'" style="--c:var(--'+grp(it)+')">'+(it.thumb?'<img src="'+it.thumb+'" alt="">':esc(it.glyph||''))+'</span>';
+const works=WORKS.map(w=>typeof w==='string'?byId(w):w);
+const moon=(m,g)=>{const it=typeof m==='string'?byId(m):m.id?Object.assign({},byId(m.id),m):Object.assign({s:g},m),who=it.name+', '+full(it),small=[it.note,it.years].filter(Boolean).join(', ');
+  return '<a class="pl" href="'+(it.href?esc(it.href)+'" target="_blank" rel="noopener':'#'+(it.id||it.to||g))+'" data-who="'+esc(who)+'" aria-label="'+esc(who)+'">'+orb(it)+
+    (it.logos||[]).map((l,i,a)=>'<span class="lg '+(a.length>1&&!i?'l':'r')+'"><img src="'+l+'" alt=""></span>').join('')+
+    '<span class="fl"><b>'+esc(it.label||it.name)+'</b>'+(small?'<small>'+esc(small)+'</small>':'')+'</span>'+
+    '<span class="lb"><b>'+esc(it.name)+'</b><small>'+esc(it.note?small:full(it))+'</small></span></a>'};
+planetsEl.innerHTML=GROUPS.map((g,i)=>'<div class="grp'+(MOONS[g.id].length<=3?' fan':'')+(i%2?' rgt':' lft')+'" data-g="'+g.id+'" style="--c:var(--'+g.id+')"><a class="hub" href="#'+g.id+'"><span>'+esc(g.label)+'</span></a>'+
+  MOONS[g.id].map(m=>moon(m,g.id)).join('')+'</div>').join('');
+const grps=[...slide.querySelectorAll('.grp')],hot=[...slide.querySelectorAll('.hub,.pl')],head=$('head'),tip=$('tip');
 
-/* ---------- orbit layout ---------- */
-let G=null,active=null,hoverGroup=null;
+/* ---------- overview layout: themes on an inner circle, each with a honeycomb cluster outside it ---------- */
+let G=null,active=null,mouse=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* n cells of a hex grid packed as tightly as possible, in units of the bubble pitch and centred on their middle.
+   Ties go to the cells lying toward (ux,uy), so an incomplete ring bulges outward */
+function cells(n,ux,uy){
+  const h=Math.sqrt(3)/2,pick=[[0,0],[.5,h/3]].map(o=>{
+    const pts=[];for(let r=-4;r<=4;r++)for(let c=-4;c<=4;c++){const x=c+(r&1?.5:0)-o[0],y=r*h-o[1];pts.push([x,y,Math.hypot(x,y)])}
+    pts.sort((a,b)=>Math.abs(a[2]-b[2])>1e-6?a[2]-b[2]:(b[0]*ux+b[1]*uy)-(a[0]*ux+a[1]*uy));
+    return pts.slice(0,n)});
+  const c=pick[0][n-1][2]<=pick[1][n-1][2]+1e-6?pick[0]:pick[1],mx=c.reduce((t,q)=>t+q[0],0)/n,my=c.reduce((t,q)=>t+q[1],0)/n;
+  return c.map(q=>[q[0]-mx,q[1]-my]);
+}
 function measure(){
   const W=innerWidth,H=innerHeight,stack=W<900||H<600;
-  document.documentElement.classList.toggle('stack',stack);
-  if(stack){G=null;pls.forEach(p=>{p.style.left=p.style.top=''});Object.assign(sun.style,{left:'',top:'',width:'',height:''});rings.innerHTML='';return}
-  const cx=W/2,cy=H*.53,R=Math.min(H*.17,W*.115);
-  const rx2=Math.min(W/2-105,W*.4),ry2=H*.355,rx1=rx2*.66,ry1=Math.max(R+72,ry2*.68);
-  G={cx,cy,R,e:[null,[rx1,ry1],[rx2,ry2]]};
+  root.classList.toggle('stack',stack);
+  if(stack){G=null;[...hot,head].forEach(e=>{e.style.left=e.style.top=''});Object.assign(sun.style,{left:'',top:'',width:'',height:''});rings.innerHTML='';return}
+  /* p is the unit; small bubbles sit on a pitch of 1.2p */
+  const rad=Math.PI/180,p=Math.round(Math.min(H*.078,W*.044)),P=p*1.2,d0=Math.round(P*.9),D=Math.round(p*1.9),R=Math.min(H*.155,W*.095);
+  const cx=W/2,cy=Math.round(H*.47),hd=R+D/2+p*.9,hx=hd*Math.cos(29*rad),hy=hd*Math.sin(29*rad);
+  G={cx,cy,R};
   Object.assign(sun.style,{left:cx-R+'px',top:cy-R+'px',width:2*R+'px',height:2*R+'px'});
-  rings.innerHTML=[1,2].map(i=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+G.e[i][0]+'" ry="'+G.e[i][1]+'" fill="none" stroke="#fff" stroke-opacity="'+(i===1?.16:.12)+'" stroke-width="1.2"'+(i===2?' stroke-dasharray="2 8" stroke-linecap="round"':'')+'/>').join('')+'<path id="link" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0"/>';
-  place(performance.now());
-}
-function place(t){
-  if(!G)return;
-  const sw=reduce?0:Math.sin(t/9000);
-  pls.forEach(p=>{
-    const r=+p.dataset.r,[ex,ey]=G.e[r],a=(+p.dataset.a+(r===2?2.2:-2.2)*sw)*Math.PI/180;
-    const x=G.cx+ex*Math.cos(a),y=G.cy+ey*Math.sin(a),s=r===2?62:56;
-    p.style.setProperty('--s',s+'px');p.style.left=x+'px';p.style.top=(y-s/2)+'px';p.dataset.x=x;p.dataset.y=y;
+  head.style.top=Math.max(cy+R+34,cy+hy+D/2+14)+'px';
+  rings.innerHTML='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+hx*Math.SQRT2+'" ry="'+hy*Math.SQRT2+'" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/>';
+  const put=(m,x,y,d)=>{m.style.setProperty('--s',d+'px');m.style.left=x-d/2+'px';m.style.top=y-d/2+'px'};
+  grps.forEach((g,i)=>{
+    const sx=i%2?1:-1,sy=i<2?-1:1,x=cx+sx*hx,y=cy+sy*hy,hub=g.querySelector('.hub'),ms=[...g.querySelectorAll('.pl')],n=ms.length;
+    hub.style.setProperty('--D',D+'px');hub.style.left=x-D/2+'px';hub.style.top=y-D/2+'px';
+    if(n<=3){
+      /* fan: bubbles on an arc centred on the outward diagonal of the theme, first one on top */
+      const rf=D/2+18+d0/2,step=2*Math.asin(Math.min(1,(d0+16)/(2*rf)));
+      ms.forEach((m,k)=>{const t=45*rad+((sy<0?n-1-k:k)-(n-1)/2)*step,ux=sx*Math.cos(t),uy=sy*Math.sin(t),fl=m.querySelector('.fl');
+        put(m,x+rf*ux,y+rf*uy,d0);
+        /* the label sits beyond the bubble, away from the theme and leaning to the outer side of the slide,
+           so it clears the neighbouring bubbles and the name in the middle */
+        const ln=Math.hypot(ux+.6*sx,uy),vx=(ux+.6*sx)/ln,vy=uy/ln,hw=fl.offsetWidth/2,hh=fl.offsetHeight/2;
+        /* slide the label out along that direction until its box is 8px clear of the bubble */
+        let off=d0/2;while(off<400&&Math.hypot(Math.max(Math.abs(vx*off)-hw,0),Math.max(Math.abs(vy*off)-hh,0))<d0/2+8)off++;
+        fl.style.left=d0/2+vx*off+'px';fl.style.top=d0/2+vy*off+'px';fl.style.textAlign=vx<-.35?'right':vx>.35?'left':'center'});
+    }else{
+      /* cluster: honeycomb beyond the theme, tilted outward as far as the window allows */
+      const c=cells(n,sx,sy*.25),Rc=Math.max(...c.map(q=>Math.hypot(q[0],q[1])))*P+d0/2,kd=D/2+p*.18+Rc;
+      const room=sy<0?y-12-Rc:H-12-Rc-y,ka=Math.max(-20*rad,Math.min(14*rad,Math.asin(Math.max(-1,Math.min(1,room/kd)))));
+      const kx=x+sx*kd*Math.cos(ka),ky=y+sy*kd*Math.sin(ka);
+      ms.forEach((m,k)=>put(m,kx+c[k][0]*P,ky+c[k][1]*P,Math.round(d0*(1-.1*Math.hypot(c[k][0],c[k][1])))));
+    }
   });
-  const link=$('link');
-  if(link){
-    if(active){const x=+active.dataset.x,y=+active.dataset.y,ang=Math.atan2(y-G.cy,x-G.cx),d=Math.hypot(x-G.cx,y-G.cy);
-      const sx=G.cx+Math.cos(ang)*(G.R+16),sy=G.cy+Math.sin(ang)*(G.R+16),ex=G.cx+Math.cos(ang)*(d-36),ey=G.cy+Math.sin(ang)*(d-36);
-      link.setAttribute('d','M'+sx+' '+sy+' L'+ex+' '+ey);link.setAttribute('stroke-opacity','.7')}
-    else link.setAttribute('stroke-opacity','0');
-  }
 }
 /* ---------- portrait tilt ---------- */
 const cur={x:0,y:0},tgt={x:0,y:0};
@@ -310,23 +426,27 @@ function frame(t){
     face.style.transform='rotateY('+(cur.x*13).toFixed(2)+'deg) rotateX('+(-cur.y*10).toFixed(2)+'deg)';
     faceImg.style.transform='translate('+(-cur.x*7).toFixed(2)+'px,'+(-cur.y*6).toFixed(2)+'px)';
     gloss.style.setProperty('--gx',(50+cur.x*28)+'%');gloss.style.setProperty('--gy',(36+cur.y*26)+'%');
-    if(!active&&!hoverGroup)place(t);else place(t0);
   }
   requestAnimationFrame(frame);
 }
-let t0=0,mouse=null;
-function focusPl(p){if(active)active.classList.remove('on');active=p;if(p){t0=performance.now();p.classList.add('on');slide.classList.add('dim');aimAt(+p.dataset.x||0,+p.dataset.y||0)}else{slide.classList.remove('dim');if(mouse)aimAt(mouse.clientX,mouse.clientY)}}
+function focusPl(q){
+  grps.forEach(g=>g.classList.remove('on'));
+  if(active)active.classList.remove('on');active=q;tip.hidden=true;
+  if(q){const b=q.getBoundingClientRect();
+    q.closest('.grp').classList.add('on');q.classList.add('on');slide.classList.add('dim');
+    if(q.dataset.who&&G){
+      /* name of the hovered bubble, right under it (or above when there is no room) */
+      tip.textContent=q.dataset.who;tip.hidden=false;
+      const h=tip.offsetHeight,half=tip.offsetWidth/2+10,below=b.bottom+16;
+      tip.style.left=Math.max(half,Math.min(innerWidth-half,b.left+b.width/2))+'px';
+      tip.style.top=(below+h>innerHeight-8?b.top-h-16:below)+'px'}
+    aimAt(b.left+b.width/2,b.top+b.height/2)}
+  else{slide.classList.remove('dim');if(mouse)aimAt(mouse.clientX,mouse.clientY)}
+}
 slide.addEventListener('pointermove',e=>{mouse=e;if(!active)aimAt(e.clientX,e.clientY)});
-pls.forEach(p=>{
-  p.addEventListener('pointerenter',()=>focusPl(p));p.addEventListener('pointerleave',()=>focusPl(null));
-  p.addEventListener('focus',()=>focusPl(p));p.addEventListener('blur',()=>focusPl(null));
-  p.addEventListener('click',()=>{location.hash=p.dataset.id});
-});
-document.querySelectorAll('.key button').forEach(b=>{
-  const on=v=>{hoverGroup=v?b.dataset.g:null;t0=performance.now();slide.classList.toggle('dim',!!v);pls.forEach(p=>p.classList.toggle('on',!!v&&p.dataset.g===b.dataset.g))};
-  b.addEventListener('pointerenter',()=>on(true));b.addEventListener('pointerleave',()=>on(false));
-  b.addEventListener('focus',()=>on(true));b.addEventListener('blur',()=>on(false));
-  b.addEventListener('click',()=>{location.hash=ITEMS.find(i=>i.g===b.dataset.g).id});
+hot.forEach(q=>{
+  q.addEventListener('pointerenter',()=>focusPl(q));q.addEventListener('pointerleave',()=>focusPl(null));
+  q.addEventListener('focus',()=>focusPl(q));q.addEventListener('blur',()=>focusPl(null));
 });
 
 /* ---------- detail views ---------- */
@@ -336,56 +456,107 @@ function gallery(it,list){
 }
 function posterPh(it){
   const col=n=>'<div>'+Array.from({length:n},(_,k)=>k===1?'<i class="f"></i>':'<i></i><i style="width:'+(55+(k*37)%40)+'%"></i>').join('')+'</div>';
+  if(it.posterImg)return '<a class="shot" href="'+it.posterImg+'" target="_blank" rel="noopener" title="Open the poster at full size"><img src="'+it.posterImg+'" alt="Conference poster: '+esc(it.title)+'"></a>';
   return '<div class="poster"><div class="ph">'+esc(it.title)+'</div><div class="cols">'+col(4)+col(3)+col(4)+'</div><span class="badge">Poster placeholder</span></div>';
 }
-function tellMock(){
-  return '<div class="browser"><div class="chrome"><i></i><i></i><i></i><span>Tell</span></div><div class="tell"><div><div class="task">Schreiben: Sie schreiben Ihrer Vermieterin eine E-Mail. Die Heizung funktioniert nicht.</div>'+
-  '<p style="margin:0">Sehr geehrte Frau Keller, ich schreibe Ihnen, weil die Heizung in meiner Wohnung seit drei <span class="err">Tage</span> <span class="fix">Tagen</span> nicht funktioniert. Können Sie bitte <span class="err">ein</span> <span class="fix">einen</span> Techniker schicken?</p>'+
-  '<p class="note">Nach „seit“ steht der Dativ: „seit drei Tagen“.</p></div><div class="rub"><div class="row">Estimated level</div><div class="lv">B1</div>'+
-  [['Task fulfilled',92],['Vocabulary',74],['Grammar',61],['Coherence',80]].map(r=>'<div class="row">'+r[0]+'<div class="bar2"><i style="width:'+r[1]+'%"></i></div></div>').join('')+'</div></div></div><p class="cap">Illustration of a graded answer, with a sample text.</p>';
+function workList(){
+  return '<h3>Papers and ongoing work</h3><div class="works">'+works.map(it=>
+    '<a class="work" href="'+(it.href?esc(it.href)+'" target="_blank" rel="noopener':'#'+(it.id||'research'))+'"'+(it.full?' title="'+esc(it.full)+'"':'')+'>'+orb(it)+'<span><b>'+esc(it.name)+'</b><small>'+esc(full(it))+'</small></span></a>').join('')+'</div>';
 }
+function phoneGrid(list,offset){
+  return '<div class="phones">'+list.map((f,i)=>{
+    const src=Array.isArray(f)?f[0]:f,alt=Array.isArray(f)?f[1]:'App screenshot';
+    return '<button type="button" data-idx="'+(offset+i)+'" aria-label="Enlarge: '+esc(alt)+'"><img src="'+src+'" alt="'+esc(alt)+'"></button>';
+  }).join('')+'</div>';
+}
+let lbxList=null,lbxIdx=0;
+function renderLbx(){
+  const f=lbxList[lbxIdx],src=Array.isArray(f)?f[0]:f,alt=Array.isArray(f)?f[1]:'';
+  const pg=(alt?esc(alt)+' · ':'')+(lbxIdx+1)+' / '+lbxList.length;
+  lbx.innerHTML='<button type="button" class="btn x" aria-label="Close">✕</button>'+
+    (lbxList.length>1?'<button type="button" class="btn pn l" aria-label="Previous screenshot">←</button><button type="button" class="btn pn r" aria-label="Next screenshot">→</button><span class="pg">'+pg+'</span>':(alt?'<span class="pg">'+esc(alt)+'</span>':''))+
+    '<img src="'+src+'" alt="'+esc(alt||'Screenshot')+'">';
+  lbx.querySelector('.x').addEventListener('click',closeLbx);
+  if(lbxList.length>1){
+    lbx.querySelector('.pn.l').addEventListener('click',()=>{lbxIdx=(lbxIdx-1+lbxList.length)%lbxList.length;renderLbx()});
+    lbx.querySelector('.pn.r').addEventListener('click',()=>{lbxIdx=(lbxIdx+1)%lbxList.length;renderLbx()});
+  }
+}
+function openLbx(list,idx){lbxList=list;lbxIdx=idx;lbx.hidden=false;renderLbx()}
+function closeLbx(){lbx.hidden=true;lbxList=null}
+lbx.addEventListener('click',e=>{if(e.target===lbx)closeLbx()});
 function stage(it){
-  if(it.facts)return '<div class="facts">'+it.facts.map(f=>'<div><strong>'+esc(f[0])+'</strong><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+
-    (it.pubs?'<ul class="pubs">'+PUBS.map(p=>'<li><span>'+esc(p[0])+'</span><em>'+esc(p[1])+'</em></li>').join('')+'</ul>':'');
-  if(it.mock==='tell')return tellMock();
-  if(it.phones)return '<div class="phones">'+it.phones.map(f=>'<div><img src="'+f+'" alt="Pathly Maps screenshot"></div>').join('')+'</div>';
-  if(it.shots)return '<div class="browser"><div class="chrome"><i></i><i></i><i></i><span>'+esc(it.browser)+'</span></div><img id="big" src="'+it.shots[0]+'" alt="FinFlux screenshot"></div>'+
-    '<div class="thumbs">'+it.shots.map((f,i)=>'<button data-src="'+f+'" aria-current="'+(i===0)+'" aria-label="Show screenshot '+(i+1)+'"><img src="'+f+'" alt=""></button>').join('')+'</div>';
-  const tabs=it.figs&&it.poster?'<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="fig">Figures</button><button role="tab" aria-selected="false" data-tab="poster">Poster</button></div>':'';
-  return tabs+'<div id="pane">'+(it.figs?gallery(it,it.figs):posterPh(it))+'</div>';
+  if(it.rows)return '<div class="rows">'+it.rows.map(r=>'<div><em>'+esc(r[0])+'</em><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div>').join('')+'</div>';
+  if(it.blocks)return '<div class="blks">'+it.blocks.map(b=>'<a class="blk" href="#'+b.to+'">'+orb(byId(b.to))+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.sub)+'</small></span>'+(b.tags?'<span class="bt">'+b.tags.map(x=>'<i>'+esc(x)+'</i>').join('')+'</span>':'<ul>'+b.pts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')+'</a>').join('')+'</div>';
+  if(it.facts)return '<div class="facts'+(it.works?' row':'')+'">'+it.facts.map(f=>'<div><strong'+(f[0].length>8?' class="w"':'')+'>'+esc(f[0])+'</strong><span>'+esc(f[1])+'</span></div>').join('')+'</div>'+(it.works?workList():'');
+  if(it.phones){
+    const pages=[];for(let i=0;i<it.phones.length;i+=3)pages.push(it.phones.slice(i,i+3));
+    const tabs=pages.length>1?'<div class="tabs" role="tablist">'+pages.map((_,i)=>'<button role="tab" aria-selected="'+(i===0)+'" data-page="'+i+'">'+esc((it.phoneTabs&&it.phoneTabs[i])||((i*3+1)+'–'+Math.min((i+1)*3,it.phones.length)))+'</button>').join('')+'</div>':'';
+    return tabs+'<div id="pane">'+phoneGrid(pages[0],0)+'</div>';
+  }
+  if(it.shots)return '<div class="browser"><div class="chrome"><i></i><i></i><i></i><span>'+esc(it.browser)+'</span></div><img id="big" data-idx="0" src="'+it.shots[0]+'" alt="'+esc((it.caps&&it.caps[0])||it.name+' screenshot')+'"></div>'+
+    (it.caps?'<p class="cap" id="cap">'+esc(it.caps[0])+'</p>':'')+
+    '<div class="thumbs">'+it.shots.map((s,i)=>'<button data-idx="'+i+'" data-src="'+s+'"'+(it.caps?' data-cap="'+esc(it.caps[i])+'"':'')+' aria-current="'+(i===0)+'" aria-label="'+esc(it.caps?it.caps[i]:'Show screenshot '+(i+1))+'"><img src="'+s+'" alt=""></button>').join('')+'</div>';
+  /* tabs: figures, poster and manuscript. A manuscript replaces the poster placeholder and opens first; otherwise a real poster opens first */
+  const list=[];
+  if(it.figs)list.push(['fig','Figures']);
+  if(it.posterImg||(it.poster&&!it.paper))list.push(['poster','Poster']);
+  if(it.paper)list.push(['paper','Manuscript']);
+  const first=it.paper?'paper':it.posterImg||!it.figs?'poster':'fig';
+  return (list.length>1?'<div class="tabs" role="tablist">'+list.map(t=>'<button role="tab" aria-selected="'+(t[0]===first)+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>':'')+'<div id="pane">'+pane(it,first)+'</div>';
 }
+function pane(it,tab){
+  if(tab==='paper')return '<div class="pdf"><iframe src="'+it.paper+'#view=FitH&navpanes=0&pagemode=none" title="Manuscript: '+esc(it.title)+'"></iframe></div><p class="cap"><a href="'+it.paper+'" target="_blank" rel="noopener">Open the manuscript in a new tab</a></p>';
+  return tab==='poster'?posterPh(it):gallery(it,it.figs);
+}
+let up='overview';
 function show(id){
-  const it=ITEMS.find(i=>i.id===id);
-  if(!it){detail.hidden=true;slide.hidden=false;measure();return}
-  const g=GROUPS.find(x=>x.id===it.g),list=ITEMS.filter(i=>i.g===it.g),k=list.indexOf(it);
+  const it=byId(id);
+  if(!it||it.href){detail.hidden=true;slide.hidden=false;measure();return}
+  const paper=it.s==='paper',g=grp(it),list=paper?PAPERS:it.theme?GROUPS.map(x=>byId(x.id)):ITEMS.filter(i=>i.s===it.s),k=list.indexOf(it);
   const prev=list[(k-1+list.length)%list.length].id,next=list[(k+1)%list.length].id;
-  detail.style.setProperty('--c','var(--'+it.g+')');
+  const pipeline=!it.theme&&(paper||g==='personal');
+  up=it.theme?'overview':g;
+  const upLabel=it.theme?'Overview':GROUPS.find(x=>x.id===g).label;
+  detail.style.setProperty('--c','var(--'+g+')');
   const by=it.authors?'<p class="by">'+esc(it.authors).replace(ME,'<strong>'+ME+'</strong>')+'</p>':'';
-  detail.innerHTML='<div class="bar"><a class="btn" href="#overview">← Overview</a><div class="nav"><a class="btn" href="#'+prev+'" aria-label="Previous" id="pv">←</a><span class="count">'+(k+1)+' / '+list.length+'</span><a class="btn" href="#'+next+'" aria-label="Next" id="nx">→</a></div></div>'+
-   '<div class="grid"><div class="stage">'+stage(it)+'</div><div class="txt"><p class="kind">'+esc(g.label)+'</p><h2>'+esc(it.title)+'</h2>'+by+'<p class="meta">'+esc(it.meta)+'</p><p class="sum">'+esc(it.sum)+'</p>'+
-   (it.steps&&it.steps.length?'<h3>'+(it.g==='work'?'Highlights':'How it works')+'</h3><ol class="steps">'+it.steps.map((s,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(s)+'</span></li>').join('')+'</ol>':'')+
-   (it.tags&&it.tags.length?'<h3>'+(it.g==='personal'?'Tech stack':'Keywords')+'</h3><ul class="chips">'+it.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+  detail.innerHTML='<div class="bar"><a class="btn" href="#'+up+'">← '+esc(upLabel)+'</a><div class="nav"><a class="btn" href="#'+prev+'" aria-label="Previous" id="pv">←</a><span class="count">'+(k+1)+' / '+list.length+'</span><a class="btn" href="#'+next+'" aria-label="Next" id="nx">→</a></div></div>'+
+   '<div class="grid"><div class="stage">'+stage(it)+'</div><div class="txt"><p class="kind">'+esc(GROUPS.find(x=>x.id===g).label)+'</p><h2>'+esc(it.title)+'</h2>'+by+'<p class="meta">'+esc(it.meta)+'</p>'+(it.sum?'<p class="sum">'+esc(it.sum)+'</p>':'')+
+   (it.themes?'<h3>'+esc(it.themesTitle||'Themes')+'</h3><ul class="chips big">'+it.themes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+   (it.steps&&it.steps.length?(pipeline?'<h3>How it works</h3><ol class="steps">'+it.steps.map((s,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(s)+'</span></li>').join('')+'</ol>':'<h3>Highlights</h3><ul class="pts">'+it.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'):'')+
+   (it.tags&&it.tags.length?'<h3>'+esc(it.tagsTitle||(g==='personal'?'Tech stack':'Keywords'))+'</h3><ul class="chips">'+it.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
    (it.links?'<div class="links">'+it.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join('')+'</div>':'')+'</div></div>'+
-   '<div class="sibs"><h3>More in '+esc(g.label.toLowerCase())+'</h3><div>'+list.map(s=>'<a href="#'+s.id+'"'+(s===it?' aria-current="page"':'')+'>'+orb(s)+'<span>'+esc(s.name)+'</span></a>').join('')+'</div></div>';
+   (paper?'<div class="sibs"><h3>More research</h3><div>'+list.map(s=>'<a href="#'+s.id+'"'+(s===it?' aria-current="page"':'')+'>'+orb(s)+'<span>'+esc(s.name)+'</span></a>').join('')+'</div></div>':'');
   slide.hidden=true;detail.hidden=false;scrollTo(0,0);
-  detail.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{$('big').src=b.dataset.src;detail.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))}));
-  detail.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{detail.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('pane').innerHTML=b.dataset.tab==='poster'?posterPh(it):gallery(it,it.figs);
-    detail.querySelectorAll('.thumbs button').forEach(t=>t.addEventListener('click',()=>{$('big').src=t.dataset.src;detail.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===t))}))}));
+  const wire=()=>{
+    detail.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{const big=$('big');big.src=b.dataset.src;if(b.dataset.idx!=null)big.dataset.idx=b.dataset.idx;if(b.dataset.cap){$('cap').textContent=b.dataset.cap;big.alt=b.dataset.cap}detail.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))}));
+    if(it.shots){const big=$('big');if(big)big.addEventListener('click',()=>openLbx(it.shots.map((s,i)=>[s,(it.caps&&it.caps[i])||'']),+(big.dataset.idx||0)))}
+    if(it.phones)detail.querySelectorAll('.phones button').forEach(b=>b.addEventListener('click',()=>openLbx(it.phones,+b.dataset.idx)));
+  };
+  wire();
+  detail.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    detail.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    if(b.dataset.page!=null){const p=+b.dataset.page; $('pane').innerHTML=phoneGrid(it.phones.slice(p*3,p*3+3),p*3)}
+    else{$('pane').innerHTML=pane(it,b.dataset.tab)}
+    wire();
+  }));
 }
-let last=null;
-function route(){
-  const h=location.hash.slice(1);show(h);
-  if(!ITEMS.some(i=>i.id===h))focusPl(null);
-  last=ITEMS.some(i=>i.id===h)?h:null;
-}
+function route(){closeLbx();show(location.hash.slice(1));focusPl(null)}
 addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
+  if(!lbx.hidden){
+    if(e.key==='Escape')closeLbx();
+    if(e.key==='ArrowRight'&&lbxList.length>1){lbxIdx=(lbxIdx+1)%lbxList.length;renderLbx()}
+    if(e.key==='ArrowLeft'&&lbxList.length>1){lbxIdx=(lbxIdx-1+lbxList.length)%lbxList.length;renderLbx()}
+    return;
+  }
   if(detail.hidden)return;
-  if(e.key==='Escape')location.hash='overview';
+  if(e.key==='Escape')location.hash=up;
   if(e.key==='ArrowRight')$('nx').click();
   if(e.key==='ArrowLeft')$('pv').click();
 });
 addEventListener('resize',()=>{if(!slide.hidden)measure()});
+if(document.fonts)document.fonts.ready.then(()=>{if(!slide.hidden)measure()});
 measure();route();requestAnimationFrame(frame);
 }
 </script>

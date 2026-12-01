@@ -23,11 +23,11 @@ button{font:inherit;color:inherit}
 a{color:inherit}
 .slide{position:relative;height:100%;overflow:hidden}
 .head{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:min(300px,24vw);text-align:center}
-h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin:0}
+h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin:0;white-space:nowrap}
 .tag{margin:6px 0 0;color:var(--mute);font-size:14.5px;line-height:1.4}
 #rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sun{position:absolute;perspective:900px;z-index:1}
-.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 7px var(--sun),0 0 0 20px rgb(247 164 92/.14),0 0 80px 26px rgb(247 164 92/.2)}
+.face{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform-style:preserve-3d;box-shadow:0 0 0 5px var(--sun),0 0 0 14px rgb(247 164 92/.14),0 0 56px 18px rgb(247 164 92/.2)}
 .face img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;display:block}
 .gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,35%),rgb(255 255 255/.22),transparent 55%)}
 /* overview: four themes as planets, their items as moons */
@@ -59,7 +59,7 @@ h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin
 /* stacked layout */
 .stack .slide{height:auto;overflow:visible;padding:28px var(--gr) 48px var(--gl)}
 .stack .head{position:static;transform:none;width:auto;max-width:none;text-align:left}
-.stack .sun{position:relative;width:min(58vw,240px);aspect-ratio:1;margin:40px auto 44px}
+.stack .sun{position:relative;width:min(30vw,120px);aspect-ratio:1;margin:32px auto 36px}
 .stack #rings,.stack .tip{display:none}
 .stack .grp{display:grid;justify-items:start;gap:10px;margin-bottom:30px}
 .stack .hub{position:static;width:auto;height:auto;border-radius:99px;padding:7px 16px;font-size:16px;box-shadow:none}
@@ -385,13 +385,15 @@ function cells(n,ux,uy){
 function measure(){
   const W=innerWidth,H=innerHeight,stack=W<900||H<600;
   root.classList.toggle('stack',stack);
-  if(stack){G=null;[...hot,head].forEach(e=>{e.style.left=e.style.top=''});Object.assign(sun.style,{left:'',top:'',width:'',height:''});rings.innerHTML='';return}
+  if(stack){G=null;[...hot,head].forEach(e=>{e.style.left=e.style.top=''});head.style.maxWidth='';Object.assign(sun.style,{left:'',top:'',width:'',height:''});rings.innerHTML='';return}
   /* p is the unit; small bubbles sit on a pitch of 1.2p */
   const rad=Math.PI/180,p=Math.round(Math.min(H*.078,W*.044)),P=p*1.2,d0=Math.round(P*.9),D=Math.round(p*1.9),R=Math.min(H*.155,W*.095);
   const cx=W/2,cy=Math.round(H*.47),hd=R+D/2+p*.9,hx=hd*Math.cos(29*rad),hy=hd*Math.sin(29*rad);
-  G={cx,cy,R};
-  Object.assign(sun.style,{left:cx-R+'px',top:cy-R+'px',width:2*R+'px',height:2*R+'px'});
-  head.style.top=Math.max(cy+R+34,cy+hy+D/2+14)+'px';
+  /* the portrait is half the size the theme ring was laid out for; the name sits right under it, between the two lower themes */
+  const Rp=R/2;
+  G={cx,cy,R:Rp};
+  Object.assign(sun.style,{left:cx-Rp+'px',top:cy-Rp+'px',width:2*Rp+'px',height:2*Rp+'px'});
+  head.style.top=cy+Rp+26+'px';head.style.maxWidth=Math.max(190,2*(hx-D/2-24))+'px';
   rings.innerHTML='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+hx*Math.SQRT2+'" ry="'+hy*Math.SQRT2+'" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.2" stroke-dasharray="2 8" stroke-linecap="round"/>';
   const put=(m,x,y,d)=>{m.style.setProperty('--s',d+'px');m.style.left=x-d/2+'px';m.style.top=y-d/2+'px'};
   grps.forEach((g,i)=>{

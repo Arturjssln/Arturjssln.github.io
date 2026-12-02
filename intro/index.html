@@ -102,6 +102,21 @@ h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .phones button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgb(20 20 46/.18)}
 .phones button:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
 .phones img{display:block;width:100%;height:auto}
+.btn.more{background:var(--c);color:var(--ink);margin:0 0 20px}
+.btn.more:hover{background:#fff}
+.tech{position:fixed;inset:0;z-index:15;overflow:auto;background:rgb(18 21 54/.94);backdrop-filter:blur(10px);padding:clamp(14px,2.6vh,30px) var(--gr) 16px var(--gl)}
+.tech[hidden]{display:none}
+.tech header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(12px,2.2vh,20px)}
+.tech h2{font:700 clamp(22px,2.2vw,32px)/1.1 var(--disp);letter-spacing:-.02em;margin:0}
+.tcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tcol{display:grid;gap:12px}
+.tcard{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.1);border-radius:18px;padding:14px 18px 15px}
+.tcard h3{font:700 15px var(--disp);color:var(--c);margin:0 0 10px}
+.tcard dl{margin:0;display:grid;gap:9px}
+.tcard dt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 15px/1.25 var(--disp)}
+.tcard dt i{flex:none;font:600 12px var(--disp);font-style:normal;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);white-space:nowrap}
+.tcard dd{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--mute)}
+@media(max-width:900px){.tcols{grid-template-columns:minmax(0,1fr)}}
 .lbx{position:fixed;inset:0;z-index:20;background:rgb(14 16 42/.88);backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px;animation:fade .14s ease-out}
 @keyframes fade{from{opacity:0}}
 .lbx[hidden]{display:none}
@@ -196,6 +211,7 @@ h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin
 </div>
 <main id="detail" hidden></main>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview"></div>
+<div class="tech" id="tech" hidden role="dialog" aria-modal="true" aria-label="Technical details"></div>
 
 <script>
 {
@@ -252,7 +268,30 @@ const ITEMS=[
   sum:'Exam-style tasks for Swiss language tests, graded by an LLM against the official rubric. Built to prepare for my own German exam.',
   themes:['LLM grading','Structured outputs','STT','TTS','Handwriting transcription','RAG','Logging and monitoring','Prompt versioning in CI','Thumbs up/down feedback'],themesTitle:'Key features',
   tags:['Next.js','React','TypeScript','Supabase','Stripe','Vercel','Claude API','ElevenLabs','Vitest'],shots:['img/tell-1.webp','img/tell-2.webp','img/tell-3.webp','img/tell-4.webp','img/tell-5.webp','img/tell-6.webp','img/tell-7.webp','img/tell-8.webp'],browser:'Tell',
-  caps:['Practice dashboard with the weekly plan','Writing exercise','Marked mistakes with explanations','Speaking practice','Live conversation with the examiner','Feedback on the live conversation','Listening exercise','Reading exercise']},
+  caps:['Practice dashboard with the weekly plan','Writing exercise','Marked mistakes with explanations','Speaking practice','Live conversation with the examiner','Feedback on the live conversation','Listening exercise','Reading exercise'],
+  details:{title:'Tell: technical details',cols:[
+   [{h:'Core stack',rows:[
+      ['Frontend','Next.js 16 (App Router), React 19, TypeScript, Tailwind 4'],
+      ['Data','Supabase: Postgres, Auth, row-level security, pg_cron'],
+      ['Payments','Stripe Checkout, Customer Portal and webhooks. Plan limits enforced on the server'],
+      ['Hosting','Vercel with Cron jobs. Short-lived credentials via OIDC, no API key in production'],
+      ['Testing','Vitest with PGlite running the real migrations, GitHub Actions CI']]}],
+   [{h:'LLM features',rows:[
+      ['Grading','Strict JSON-schema output following the official rubric. Versioned prompts; the app and the evals send identical requests'],
+      ['Handwriting','A vision model transcribes the photo and the learner confirms the text before grading','~2 cents a page'],
+      ['Ask Tell (RAG)','Hybrid search over grammar notes and saved mistakes, fusing full-text and embedding ranks. Answers carry citations'],
+      ['Live interview','Streaming agent with four state tools; each sentence is spoken as it arrives','under 3 s target'],
+      ['Study coach','Plans are validated in code and errors go back to the model to fix. Weekly plans run as a batch job','half the cost'],
+      ['Task generator','One model drafts, a second critiques, then a blind human review']]}],
+   [{h:'Production engineering',rows:[
+      ['Observability','Every AI call logged with tokens, cost, latency and prompt version, with an admin usage dashboard'],
+      ['Atomic quotas','Checked and reserved in one Postgres function, so parallel requests cannot slip past a limit'],
+      ['Integrity','Append-only interview transcript enforced by a database trigger; a double submit gets a 409'],
+      ['Trade-off','Exact cosine similarity in plain Postgres instead of pgvector: milliseconds at a few hundred chunks, HNSW index beyond a few thousand']]},
+    {h:'Evals',rows:[
+      ['Grader','Weighted kappa with bootstrap confidence intervals, consistency across repeats, resistance to injected instructions','labelling under way'],
+      ['In CI','Smoke eval runs whenever a grading prompt changes','~25 cents a run'],
+      ['Retrieval','One chunk per section beats merged chunks on recall at 5','83% vs 75%']]}]]}},
  {id:'finflux',s:'personal',name:'FinFlux',sub:'finance app',thumb:'img/t-finflux.webp',
   title:'FinFlux: private finance app with an AI assistant',meta:'Web app in beta',
   sum:'A personal finance app where data stays encrypted on your devices, with LLM categorisation and an agent that answers questions about your money.',
@@ -527,9 +566,11 @@ function show(id){
    (it.themes?'<h3>'+esc(it.themesTitle||'Themes')+'</h3><ul class="chips big">'+it.themes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
    (it.steps&&it.steps.length?(pipeline?'<h3>How it works</h3><ol class="steps">'+it.steps.map((s,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(s)+'</span></li>').join('')+'</ol>':'<h3>Highlights</h3><ul class="pts">'+it.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'):'')+
    (it.tags&&it.tags.length?'<h3>'+esc(it.tagsTitle||(g==='personal'?'Tech stack':'Keywords'))+'</h3><ul class="chips">'+it.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+   (it.details?'<button type="button" class="btn more" id="more">More technical details</button>':'')+
    (it.links?'<div class="links">'+it.links.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>').join('')+'</div>':'')+'</div></div>'+
    (paper?'<div class="sibs"><h3>More research</h3><div>'+list.map(s=>'<a href="#'+s.id+'"'+(s===it?' aria-current="page"':'')+'>'+orb(s)+'<span>'+esc(s.name)+'</span></a>').join('')+'</div></div>':'');
   slide.hidden=true;detail.hidden=false;scrollTo(0,0);
+  const more=$('more');if(more)more.addEventListener('click',()=>openTech(it));
   const wire=()=>{
     detail.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{const big=$('big');big.src=b.dataset.src;if(b.dataset.idx!=null)big.dataset.idx=b.dataset.idx;if(b.dataset.cap){$('cap').textContent=b.dataset.cap;big.alt=b.dataset.cap}detail.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))}));
     if(it.shots){const big=$('big');if(big)big.addEventListener('click',()=>openLbx(it.shots.map((s,i)=>[s,(it.caps&&it.caps[i])||'']),+(big.dataset.idx||0)))}
@@ -543,9 +584,21 @@ function show(id){
     wire();
   }));
 }
-function route(){closeLbx();show(location.hash.slice(1));focusPl(null)}
+/* technical details: a summary panel over the page, opened from the "More technical details" button */
+const tech=$('tech');let techFrom=null;
+function openTech(it){
+  const d=it.details;tech.style.setProperty('--c','var(--'+grp(it)+')');
+  tech.innerHTML='<header><h2>'+esc(d.title)+'</h2><button type="button" class="btn" id="techx">Close ✕</button></header><div class="tcols">'+
+    d.cols.map(c=>'<div class="tcol">'+c.map(s=>'<section class="tcard"><h3>'+esc(s.h)+'</h3><dl>'+
+      s.rows.map(r=>'<div><dt>'+esc(r[0])+(r[2]?'<i>'+esc(r[2])+'</i>':'')+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')+'</dl></section>').join('')+'</div>').join('')+'</div>';
+  techFrom=document.activeElement;tech.hidden=false;tech.scrollTop=0;$('techx').addEventListener('click',closeTech);$('techx').focus();
+}
+function closeTech(){if(tech.hidden)return;tech.hidden=true;if(techFrom&&techFrom.focus)techFrom.focus();techFrom=null}
+tech.addEventListener('click',e=>{if(e.target===tech)closeTech()});
+function route(){closeLbx();closeTech();show(location.hash.slice(1));focusPl(null)}
 addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
+  if(!tech.hidden){if(e.key==='Escape')closeTech();return}
   if(!lbx.hidden){
     if(e.key==='Escape')closeLbx();
     if(e.key==='ArrowRight'&&lbxList.length>1){lbxIdx=(lbxIdx+1)%lbxList.length;renderLbx()}

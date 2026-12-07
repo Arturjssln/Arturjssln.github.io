@@ -55,12 +55,17 @@ h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin
 .pl:hover .orb,.pl.on .orb{transform:scale(1.1)}
 .pl:focus-visible{outline:none}
 .pl:focus-visible .orb{outline:3px solid #fff;outline-offset:4px}
+.decks{position:absolute;right:var(--gr);bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:3;display:flex;align-items:center;gap:6px;font:500 13px var(--disp);color:var(--mute)}
+.decks span{margin-right:4px}
+.decks a{padding:4px 12px;border-radius:99px;border:1px solid rgb(255 255 255/.22);color:var(--mute);text-decoration:none;transition:color .12s,border-color .12s}
+.decks a:hover,.decks a:focus-visible{color:#fff;border-color:#fff;outline:none}
 .tip{position:absolute;z-index:6;transform:translateX(-50%);width:max-content;max-width:320px;margin:0;padding:7px 13px;border-radius:11px;background:rgb(15 17 44/.95);box-shadow:0 8px 22px rgb(6 8 40/.5);font-size:14px;font-weight:500;line-height:1.35;text-align:center;pointer-events:none}
 /* stacked layout */
 .stack .slide{height:auto;overflow:visible;padding:28px var(--gr) 48px var(--gl)}
 .stack .head{position:static;transform:none;width:auto;max-width:none;text-align:left}
 .stack .sun{position:relative;width:min(30vw,120px);aspect-ratio:1;margin:32px auto 36px}
 .stack #rings,.stack .tip{display:none}
+.stack .decks{position:static;margin-top:8px}
 .stack .grp{display:grid;justify-items:start;gap:10px;margin-bottom:30px}
 .stack .hub{position:static;width:auto;height:auto;border-radius:99px;padding:7px 16px;font-size:16px;box-shadow:none}
 .stack .pl{position:relative;left:auto;top:auto;--s:46px!important}
@@ -208,6 +213,7 @@ h1{font:700 clamp(28px,2.7vw,42px)/1.02 var(--disp);letter-spacing:-.02em;margin
   <div class="sun" id="sun"><div class="face" id="face"><img src="img/artur.jpg" alt="Portrait of Artur Jesslen"><div class="gloss" id="gloss"></div></div></div>
   <div id="planets"></div>
   <p class="tip" id="tip" hidden></p>
+  <nav class="decks" aria-label="Slide decks"><span>Slide decks</span><a href="decks/tell.html">Tell</a><a href="decks/floralpina.html">Floralpina</a></nav>
 </div>
 <main id="detail" hidden></main>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview"></div>
